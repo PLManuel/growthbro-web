@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+	--font-sans: var(--font-inter);
+	--font-serif: var(--font-source-serif);
+}
+
+@theme {
+	--color-brand: #2251ff;
+	--color-brand-dark: #1a3fd6;
+	--color-brand-soft: #eef2ff;
+	--color-navy: #051c2c;
+	--color-navy-soft: #0e2a3d;
+	--color-ink: #0b1220;
+	--color-muted: #4b5563;
+	--color-on-navy: #c9d3da;
+	--color-line: #d5dae1;
+	--color-cream: #f7f8fa;
+	--color-mist: #e3e9f0;
+	--color-ok: #0f7b5f;
+	--color-ok-soft: #e7f6ef;
+
+	--text-hero: clamp(2.5rem, 5vw, 4.125rem);
+	--text-hero--line-height: 1.03;
+	--text-title: clamp(2rem, 3.6vw, 2.875rem);
+	--text-title--line-height: 1.08;
+	--text-closing: clamp(2.75rem, 6.4vw, 5.25rem);
+	--text-closing--line-height: 1;
+}
+
+@layer base {
+	html {
+		scroll-padding-top: 1.5rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	body {
+		@apply bg-white font-sans text-[1.0625rem] leading-[1.55] text-ink;
+	}
+
+	h1,
+	h2 {
+		@apply font-serif font-semibold tracking-[-0.02em] text-balance;
+	}
+
+	p {
+		@apply text-pretty;
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-brand);
+		outline-offset: 3px;
+	}
+
+	.bg-navy :focus-visible {
+		outline-color: #fff;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+}
+
+@utility wrap {
+	@apply mx-auto w-full max-w-[75rem] px-5;
+}
+
+@utility section-y {
+	padding-block: clamp(3.5rem, 7vw, 6.25rem);
+}
+
+@utility btn {
+	@apply inline-flex min-h-13 items-center justify-center rounded-full bg-brand px-7 py-3 text-center font-semibold text-white hover:bg-brand-dark;
+}
+
+@utility link {
+	@apply inline-block py-2.5 font-semibold text-brand underline underline-offset-4 hover:text-brand-dark;
+}
