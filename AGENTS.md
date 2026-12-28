@@ -15,7 +15,8 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeSc
 - `src/components/`: secciones y piezas que se repiten.
 - `src/config.ts`: enlaces a la app y datos de contacto.
 - `src/styles/global.css`: Tailwind 4 y los colores y tamaños de la marca. Usa esos nombres, no valores sueltos.
-- `public/`: archivos que se sirven tal cual.
+- `public/`: archivos que se sirven tal cual. `_headers` son las cabeceras de seguridad: un servicio externo nuevo se permite ahí. Una página nueva se suma a `sitemap.xml`.
+- `wrangler.jsonc`: configuración de Cloudflare. No desplegar sin que la persona lo pida.
 - `brand/`: la marca. Los SVG y `public/favicon.svg` se generan con `node brand/g.mjs`; no se editan a mano.
 
 ## Reglas

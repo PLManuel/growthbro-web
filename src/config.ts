@@ -1,4 +1,5 @@
-const APP = 'https://growthbro.vercel.app';
+// La app nueva vivirá aquí. Mientras no exista, estos enlaces no abren: no publicar antes.
+const APP = 'https://app.growthbro.pe';
 
 export const app = {
 	registro: `${APP}/#crear-cuenta`,
