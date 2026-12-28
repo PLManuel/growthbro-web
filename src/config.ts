@@ -2,7 +2,6 @@ const APP = 'https://growthbro.vercel.app';
 
 export const app = {
 	registro: `${APP}/#crear-cuenta`,
-	sesion: `${APP}/#iniciar-sesion`,
 	cursos: `${APP}/cursos`,
 	privacidad: `${APP}/privacidad`,
 	condiciones: `${APP}/terminos`,

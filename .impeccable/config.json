@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "brand/og.html"
+        ],
+        "createdAt": "2026-12-28T03:51:49.457Z",
+        "reason": "Falso positivo; contraste calculado de texto claro sobre #051c2c y sobre la G, muy por encima de 4.5:1"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "brand/og.html"
+        ],
+        "createdAt": "2026-12-28T03:51:49.527Z",
+        "reason": "No es una página; es una imagen de 1200x630 para redes que se ve en miniatura y necesita texto grande"
+      }
+    ]
+  }
+}

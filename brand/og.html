@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Imagen para redes, 1200 × 630. Se abre con og.html o og.html#empresas y se captura en public/og.png y public/og-empresas.png. -->
+<html lang="es-PE">
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,600&display=block" />
+<style>
+	body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 72px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: #051c2c; color: #fff; font: 500 32px Inter, sans-serif; }
+	.g { position: absolute; right: -150px; top: 60px; width: 860px; opacity: 0.09; }
+	.logo { display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 44px; letter-spacing: -0.03em; }
+	h1 { position: relative; margin: 0; max-width: 960px; font: 600 98px/1.03 "Source Serif 4", serif; letter-spacing: -0.025em; text-wrap: balance; }
+	p { position: relative; margin: 0; color: #c9d3da; }
+</style>
+<img class="g" src="firma-blanco.svg" alt="" />
+<div class="logo"><img src="icono-blanco.svg" alt="" height="60" />Growthbro</div>
+<h1>Experiencia real antes de tu primer empleo.</h1>
+<p>Para universitarios · Gratis · 1 semana</p>
+<script>
+	if (location.hash === "#empresas") {
+		document.querySelector("h1").textContent = "Trae un problema. En 1 semana escuchas propuestas.";
+		document.querySelector("p").textContent = "Para empresas · growthbro.pe";
+	}
+</script>
+</html>
