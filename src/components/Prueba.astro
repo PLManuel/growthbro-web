@@ -26,7 +26,7 @@ const opciones = [
 							aria-pressed="false"
 							data-opcion={o.k}
 							class:list={[
-								"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left hover:border-line aria-pressed:border-ink",
+								"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left transition-colors hover:border-line aria-pressed:border-ink",
 								o.ok && "group-data-lista:border-ok group-data-lista:bg-ok-soft",
 							]}
 						>
@@ -40,7 +40,7 @@ const opciones = [
 				}
 			</div>
 			<div aria-live="polite">
-				{opciones.map((o) => <p data-respuesta={o.k} hidden><strong>{o.h}</strong> {o.p}</p>)}
+				{opciones.map((o) => <p data-respuesta={o.k} hidden class="appear"><strong>{o.h}</strong> {o.p}</p>)}
 			</div>
 			<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
 				<p class="text-muted">En un reto, esto lo resuelves con tu equipo en 1 semana.</p>

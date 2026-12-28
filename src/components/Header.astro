@@ -15,7 +15,7 @@ const links = [
 const small = "btn min-h-11 px-4 py-2 md:px-4.5 whitespace-nowrap";
 ---
 
-<header class="relative border-b border-line">
+<header class="header-line sticky top-0 z-20 bg-white">
 	<div class="wrap flex items-center justify-between gap-3 py-3 text-[0.9375rem]">
 		<a href="/" aria-label="Growthbro, inicio" class="flex min-h-11 items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em] text-navy">
 			<Icono width="33" height="28" aria-hidden="true" />
@@ -25,12 +25,12 @@ const small = "btn min-h-11 px-4 py-2 md:px-4.5 whitespace-nowrap";
 			{
 				empresas ? (
 					<>
-						<a href="/" class="py-2.5 hover:underline max-md:hidden">Para universitarios</a>
+						<a href="/" class="nav-link max-md:hidden">Para universitarios</a>
 						<a href={enlaceEmpresa} class={small} data-umami-event="clic_empresa" data-umami-event-seccion="cabecera">Cuéntanos tu problema</a>
 					</>
 				) : (
 					<>
-						{links.map((l) => <a href={l.href} class="py-2.5 hover:underline max-md:hidden">{l.text}</a>)}
+						{links.map((l) => <a href={l.href} class="nav-link max-md:hidden">{l.text}</a>)}
 						<a href={enlaceEstudiante} class={small} data-umami-event="clic_estudiante" data-umami-event-seccion="cabecera">Empieza gratis</a>
 						<details id="menu" class="md:hidden">
 							<summary aria-label="Menú" class="-mx-2.5 grid size-11 cursor-pointer list-none place-items-center">
@@ -45,6 +45,7 @@ const small = "btn min-h-11 px-4 py-2 md:px-4.5 whitespace-nowrap";
 			}
 		</nav>
 	</div>
+	<div class="reading-progress absolute inset-x-0 -bottom-px h-0.5 bg-brand" aria-hidden="true"></div>
 </header>
 
 <script>
