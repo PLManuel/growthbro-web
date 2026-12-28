@@ -10,7 +10,7 @@ import Pasos from "../components/Pasos.astro";
 import Preguntas from "../components/Preguntas.astro";
 import Prueba from "../components/Prueba.astro";
 import Sello from "../components/Sello.astro";
-import { app } from "../config";
+import { enlaceEstudiante } from "../config";
 import Layout from "../layouts/Layout.astro";
 
 const barras = [
@@ -67,7 +67,7 @@ const preguntas = [
 				Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.
 			</p>
 			<div class="mt-1.5 flex flex-col items-start gap-2">
-				<a href={app.registro} data-src class="btn">Empieza gratis</a>
+				<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
 				<a href="#prueba" class="link text-base">Responde una pregunta de un reto, sin registrarte</a>
 			</div>
 		</div>
@@ -180,7 +180,7 @@ const preguntas = [
 		<div class="wrap section-y flex flex-col gap-9">
 			<div class="flex flex-col gap-3">
 				<h2 class="text-title">Hay un problema para lo que estudias.</h2>
-				<p class="text-lg text-muted">Al registrarte, te sugerimos una ruta según tu carrera. Tú decides cuál seguir.</p>
+				<p class="text-lg text-muted">Cuéntanos qué estudias y te sugerimos una ruta. Tú decides cuál seguir.</p>
 			</div>
 			<ul class="border-b border-line">
 				{
@@ -221,8 +221,8 @@ const preguntas = [
 
 	<Preguntas preguntas={preguntas} />
 
-	<Cierre titulo="Hazlo. Demuéstralo." texto="Regístrate gratis y prepárate para tu primer reto.">
-		<a href={app.registro} data-src class="btn">Empieza gratis</a>
-		<a href="/empresas" data-src class="link text-white hover:text-on-navy">Soy empresa</a>
+	<Cierre titulo="Hazlo. Demuéstralo." texto="Escríbenos por WhatsApp y prepárate para tu primer reto.">
+		<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
+		<a href="/empresas" class="link text-white hover:text-on-navy">Soy empresa</a>
 	</Cierre>
 </Layout>

@@ -1,5 +1,5 @@
 ---
-import { app } from "../config";
+import { enlaceEstudiante } from "../config";
 
 const opciones = [
 	{ k: "A", t: "Las ventas de cada mes, para ver si bajaron", h: "Un buen equipo empezaría por otro lado.", p: "Las ventas dicen cuánto entra, no por qué cada proyecto deja menos. Primero compara los costos reales con el presupuesto." },
@@ -44,7 +44,7 @@ const opciones = [
 			</div>
 			<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
 				<p class="text-muted">En un reto, esto lo resuelves con tu equipo en 1 semana.</p>
-				<a href={app.registro} data-src class="btn">Empieza gratis</a>
+				<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
 			</div>
 		</div>
 	</div>

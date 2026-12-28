@@ -1,0 +1,15 @@
+---
+import { correo } from "../config";
+import Legal from "../layouts/Legal.astro";
+---
+
+<Legal titulo="Privacidad" description="Qué datos recibe Growthbro cuando nos escribes y para qué los usa.">
+	<h2>Esta página</h2>
+	<p>No te pide datos, no usa cookies y no guarda lo que respondes en la pregunta de prueba. La aloja Cloudflare, que recibe datos técnicos de cada visita, como tu dirección IP, para mostrarla y protegerla.</p>
+	<h2>Cuando nos escribes</h2>
+	<p>Si nos contactas por WhatsApp o correo, recibimos tu número o correo, el nombre que muestras y lo que nos cuentas. WhatsApp y tu proveedor de correo tienen sus propias políticas.</p>
+	<h2>Para qué los usamos</h2>
+	<p>Solo para responderte y coordinar tu participación. No vendemos tus datos. Antes de compartirlos con una empresa, te pedimos permiso.</p>
+	<h2>Tus derechos</h2>
+	<p>Puedes pedirnos ver, corregir o borrar tus datos, u oponerte a que los usemos, según la Ley 29733 de Protección de Datos Personales. Escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+</Legal>

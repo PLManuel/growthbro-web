@@ -1,0 +1,17 @@
+---
+import { correo } from "../config";
+import Legal from "../layouts/Legal.astro";
+---
+
+<Legal titulo="Condiciones" description="Lo que debes saber antes de participar en un reto de Growthbro.">
+	<h2>Estamos en pruebas</h2>
+	<p>Growthbro está en desarrollo. Las fechas, los retos y la forma de participar pueden cambiar. Te confirmaremos los detalles cuando nos escribas.</p>
+	<h2>Participar</h2>
+	<p>Es gratis para universitarios. Participar no crea una relación laboral ni garantiza prácticas o un empleo.</p>
+	<h2>Ejemplos</h2>
+	<p>Las láminas, los portafolios y los datos marcados como «Ejemplo» son ilustrativos. No corresponden a estudiantes ni a empresas reales.</p>
+	<h2>Empresas</h2>
+	<p>Las propuestas son trabajos de estudiantes. La empresa decide si las aplica y se hace responsable de esa decisión. Los datos que se comparten se acuerdan antes de cada reto.</p>
+	<h2>Contacto</h2>
+	<p>Si tienes una duda, escríbenos a <a href={`mailto:${correo}`}>{correo}</a>.</p>
+</Legal>
