@@ -38,7 +38,14 @@ const rutas = [
 	{ n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad" },
 	{ n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones" },
 ];
-const cursos = ["Microsoft Learn", "Google Cloud", "IBM SkillsBuild", "MTPE Empleabilidad", "Santander Open Academy"];
+// `d` es un ícono propio del tema. No usar logos de los proveedores, ni imitarlos, sin su permiso escrito.
+const cursos = [
+	{ tema: "Excel y Power BI", de: "Microsoft Learn", d: "M4 4h24v24H4zM4 11h24M10 23v-4M16 23v-8M22 23v-6" },
+	{ tema: "Datos y SQL", de: "Google Cloud", d: "M5 8a11 4 0 0 1 22 0a11 4 0 0 1-22 0v16a11 4 0 0 0 22 0V8M5 16a11 4 0 0 0 22 0" },
+	{ tema: "IA aplicada", de: "IBM SkillsBuild", d: "M13 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0M4 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M22 7a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 27a3 3 0 1 0 6 0a3 3 0 1 0-6 0M9.3 9l4.4 5M22.7 9l-4.4 5M16 19v5" },
+	{ tema: "Primer empleo", de: "MTPE Empleabilidad", d: "M4 10h24v17H4zM12 10V5h8v5M4 17h24M16 15v4" },
+	{ tema: "Formación digital", de: "Santander Open Academy", d: "M4 5h24v17H4zM11 28h10M16 22v6M13 9l7 4-3 1-1.5 3z" },
+];
 // `encuadre` acerca las fotos de cuerpo entero: ancho, izquierda y arriba, en % del cuadro.
 const equipo = [
 	{ foto: valentino, encuadre: [182, -13, -7], n: "Valentino Llamocca Barraza", r: "Fundador · Infraestructura y Proyectos", li: "https://www.linkedin.com/in/valentino-llamocca-barraza-9a279a315" },
@@ -62,7 +69,7 @@ const preguntas = [
 	title="Growthbro · Experiencia real antes de tu primer empleo"
 	description="Resuelve en equipo un problema de empresa y defiende tu propuesta en vivo en 1 semana. Gratis para universitarios."
 >
-	<section class="grid md:grid-cols-2">
+	<section class="grid overflow-x-clip md:grid-cols-2">
 		<div class="flex w-full max-w-150 flex-col items-start gap-5.5 px-5 py-[clamp(2.5rem,4.6vw,5rem)] md:justify-self-end md:pr-[clamp(1.25rem,4vw,3.5rem)]">
 			<p class="text-[0.9375rem] font-semibold text-muted">Para universitarios · 1 semana</p>
 			<h1 class="text-hero tracking-tight">Experiencia real antes de tu primer empleo.</h1>
@@ -106,9 +113,17 @@ const preguntas = [
 		</div>
 		<Pasos pasos={semana} class="md:grid-cols-[1fr_1.7fr_1fr_1fr]" />
 		<div class="border-t border-line pt-6">
-			<p class="text-muted">Los cursos gratis que te sugerimos son de:</p>
-			<ul class="mt-2.5 flex flex-wrap gap-x-7 gap-y-1.5 text-lg font-semibold">
-				{cursos.map((c) => <li>{c}</li>)}
+			<p class="text-muted">Los cursos gratis que te sugerimos:</p>
+			<ul class="mt-5 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
+				{cursos.map((c) => (
+					<li class="flex items-center gap-3.5 lg:flex-col lg:items-start">
+						<svg viewBox="0 0 32 32" class="size-9 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.d} /></svg>
+						<p>
+							<span class="block text-lg leading-snug font-semibold">{c.tema}</span>
+							<span class="block text-muted">{c.de}</span>
+						</p>
+					</li>
+				))}
 			</ul>
 		</div>
 	</section>
