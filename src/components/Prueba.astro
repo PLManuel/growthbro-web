@@ -1,64 +1,137 @@
 ---
-import { enlaceEstudiante } from "../config";
+import { enlaceMiniReto } from "../config";
 
-const opciones = [
-	{ k: "A", t: "Las ventas de cada mes, para ver si bajaron", h: "Un buen equipo empezaría por otro lado.", p: "Las ventas dicen cuánto entra, no por qué cada proyecto deja menos. Primero compara los costos reales con el presupuesto." },
-	{ k: "B", t: "Los costos reales de cada proyecto, contra su presupuesto", h: "Así lo empezaría un buen equipo.", p: "Verías qué costo creció, en qué proyectos y si alguno se registró tarde.", ok: true },
-	{ k: "C", t: "El precio de las luminarias, contra el del año pasado", h: "Vas cerca.", p: "El precio puede influir, pero es solo uno de los costos. Primero compáralos todos con el presupuesto." },
+const pasos = [
+	{
+		titulo: "Encuentra la causa",
+		texto: "Una empresa de iluminación cotiza sus proyectos con un margen, pero al cerrarlos gana mucho menos. ¿Qué información le pedirías primero?",
+		opciones: [
+			{ k: "A", t: "Las ventas de cada mes, para ver si bajaron", h: "Un buen equipo empezaría por otro lado.", p: "Las ventas dicen cuánto entra, no por qué cada proyecto deja menos. Primero compara los costos reales con el presupuesto." },
+			{ k: "B", t: "Los costos reales de cada proyecto, contra su presupuesto", h: "Así lo empezaría un buen equipo.", p: "Verías qué costo creció, en qué proyectos y si alguno se registró tarde.", ok: true },
+			{ k: "C", t: "El precio de las luminarias, contra el del año pasado", h: "Vas cerca.", p: "El precio puede influir, pero es solo uno de los costos. Primero compáralos todos con el presupuesto." },
+		],
+	},
+	{
+		titulo: "Elige tu propuesta",
+		texto: "Comparaste los costos. Los proyectos que más perdieron tuvieron trabajos que nadie previó al cotizar. ¿Qué propones?",
+		opciones: [
+			{ k: "A", t: "Subir un poco el precio de todos los proyectos", h: "Cubres el golpe, no la causa.", p: "Los imprevistos seguirían apareciendo y podrías perder clientes." },
+			{ k: "B", t: "Usar un programa que avise cuando un costo sube", h: "Ayuda, pero avisa tarde.", p: "Te enteras cuando el precio ya está acordado." },
+			{ k: "C", t: "Revisar el lugar con una lista antes de cotizar", h: "Vas a la causa.", p: "Puedes detectar parte de esos trabajos antes de poner el precio.", ok: true },
+		],
+	},
+	{
+		titulo: "Defiéndela",
+		texto: "Presentas la idea de revisar el lugar antes de cotizar. El comité pregunta:",
+		comite: "«Eso toma tiempo. ¿Y si perdemos clientes por demorar la cotización?»",
+		opciones: [
+			{ k: "A", t: "«Probemos un mes, solo en los proyectos grandes, y comparemos».", h: "Así se defiende una idea.", p: "Reconoces el riesgo y propones cómo medirlo.", ok: true },
+			{ k: "B", t: "«No creo que pase. Los clientes van a entender».", h: "Falta sustento.", p: "Puede ser cierto, pero el comité te pedirá una prueba." },
+			{ k: "C", t: "«Tiene razón. Mejor dejemos el proceso como está».", h: "La soltaste muy rápido.", p: "Una buena pregunta no descarta tu idea: te ayuda a ajustarla." },
+		],
+	},
 ];
 ---
 
 <section id="prueba" class="bg-brand-soft">
 	<div class="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-[1fr_1.7fr]">
 		<div class="flex flex-col gap-3.5">
-			<h2 class="text-title">Así empieza un reto.</h2>
-			<p class="text-lg text-muted">Una pregunta, tres opciones. No necesitas cuenta.</p>
+			<h2 class="text-title">Así se siente un reto.</h2>
+			<p class="text-lg text-muted">Tres decisiones sobre un problema de empresa. No necesitas cuenta.</p>
+			<p class="text-sm text-muted">Caso de ejemplo</p>
 		</div>
-		<div class="group flex flex-col gap-5.5" data-prueba>
-			<p id="pregunta" class="text-[clamp(1.1875rem,1.8vw,1.4375rem)] leading-[1.45] font-medium">
-				Una empresa de iluminación cotiza sus proyectos con un margen, pero al cerrarlos gana mucho menos. ¿Qué información le pedirías primero?
-			</p>
-			<div role="group" aria-labelledby="pregunta" class="flex flex-col gap-2.5">
-				{
-					opciones.map((o) => (
-						<button
-							type="button"
-							aria-pressed="false"
-							data-opcion={o.k}
-							class:list={[
-								"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left transition-colors hover:border-line aria-pressed:border-ink",
-								o.ok && "group-data-lista:border-ok group-data-lista:bg-ok-soft",
-							]}
-						>
-							<b>{o.k}</b>
-							<span class="grow">{o.t}</span>
-							{o.ok && (
-								<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Mejor respuesta" class="hidden shrink-0 self-center text-ok group-data-lista:block"><path d="M4 10.5 8.5 15 16 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-							)}
-						</button>
-					))
-				}
-			</div>
-			<div aria-live="polite">
-				{opciones.map((o) => <p data-respuesta={o.k} hidden class="appear"><strong>{o.h}</strong> {o.p}</p>)}
-			</div>
-			<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
-				<p class="text-muted">En un reto, esto lo resuelves con tu equipo en 1 semana.</p>
-				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="prueba">Empieza gratis</a>
-			</div>
+		<div>
+			{
+				pasos.map((paso, i) => (
+					<div data-paso={i + 1} hidden={i > 0} class="group appear">
+						<div class="flex flex-col gap-5.5">
+							<div class="grid grid-cols-3 gap-1.5" aria-hidden="true">
+								{pasos.map((_, j) => <span class:list={["h-1", j <= i ? "bg-brand" : "bg-line"]} />)}
+							</div>
+							<h3 tabindex="-1" class="font-semibold outline-none">
+								<span class="font-normal text-muted">Paso {i + 1} de {pasos.length} ·</span> {paso.titulo}
+							</h3>
+							<div id={`pregunta-${i + 1}`} class="flex flex-col gap-4 text-[clamp(1.1875rem,1.8vw,1.4375rem)] leading-[1.45] font-medium">
+								<p>{paso.texto}</p>
+								{paso.comite && (
+									<div class="flex items-end gap-4 rounded-[14px] bg-navy px-4.5 pt-4.5 text-white">
+										<svg viewBox="34 24 92 86" aria-hidden="true" class="w-20 shrink-0 sm:w-24"><g fill="#b9c8ff"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
+										<div class="self-center pb-4.5">
+											<p class="text-sm font-normal text-on-navy">Comité</p>
+											<p class="mt-1">{paso.comite}</p>
+										</div>
+									</div>
+								)}
+							</div>
+							<div role="group" aria-labelledby={`pregunta-${i + 1}`} class="flex flex-col gap-2.5">
+								{paso.opciones.map((o) => (
+									<button
+										type="button"
+										aria-pressed="false"
+										data-opcion={o.k}
+										class:list={[
+											"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left transition-colors hover:border-line aria-pressed:border-ink",
+											o.ok && "group-data-lista:border-ok group-data-lista:bg-ok-soft",
+										]}
+									>
+										<b>{o.k}</b>
+										<span class="grow">{o.t}</span>
+										{o.ok && (
+											<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Mejor respuesta" class="hidden shrink-0 self-center text-ok group-data-lista:block"><path d="M4 10.5 8.5 15 16 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+										)}
+									</button>
+								))}
+							</div>
+							<div aria-live="polite">
+								{paso.opciones.map((o) => <p data-respuesta={o.k} hidden class="appear"><strong>{o.h}</strong> {o.p}</p>)}
+							</div>
+							<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
+								{i < pasos.length - 1 ? (
+									<button type="button" data-ir={i + 2} class="btn cursor-pointer">Siguiente</button>
+								) : (
+									<>
+										<p class="border-t border-line pt-5 text-lg">Buscaste la causa, elegiste una propuesta y la defendiste. En un reto lo haces con tu equipo, en 1 semana y en vivo.</p>
+										<div class="flex flex-wrap items-center gap-x-6.5 gap-y-2">
+											<a href={enlaceMiniReto} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="prueba">Empieza gratis</a>
+											<button type="button" data-ir="1" class="link cursor-pointer text-base">Volver a empezar</button>
+										</div>
+									</>
+								)}
+							</div>
+						</div>
+					</div>
+				))
+			}
 		</div>
 	</div>
 </section>
 
 <script>
-	const prueba = document.querySelector<HTMLElement>("[data-prueba]")!;
-	const botones = prueba.querySelectorAll<HTMLButtonElement>("[data-opcion]");
-	for (const boton of botones) {
-		boton.addEventListener("click", () => {
-			if (prueba.dataset.lista === undefined) window.umami?.track("prueba_respondida", { opcion: boton.dataset.opcion! });
-			prueba.dataset.lista = "";
-			for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
-			for (const r of prueba.querySelectorAll<HTMLElement>("[data-respuesta]")) r.hidden = r.dataset.respuesta !== boton.dataset.opcion;
+	const pasos = document.querySelectorAll<HTMLElement>("[data-paso]");
+
+	const elegir = (paso: HTMLElement, opcion?: string) => {
+		for (const b of paso.querySelectorAll<HTMLElement>("[data-opcion]")) b.setAttribute("aria-pressed", String(b.dataset.opcion === opcion));
+		for (const r of paso.querySelectorAll<HTMLElement>("[data-respuesta]")) r.hidden = r.dataset.respuesta !== opcion;
+	};
+
+	for (const paso of pasos) {
+		paso.addEventListener("click", (e) => {
+			const boton = (e.target as Element).closest<HTMLElement>("[data-opcion], [data-ir]");
+			if (!boton) return;
+			const { opcion, ir } = boton.dataset;
+			if (opcion) {
+				if (paso.dataset.lista === undefined) window.umami?.track("prueba_respondida", { paso: paso.dataset.paso!, opcion });
+				paso.dataset.lista = "";
+				elegir(paso, opcion);
+				return;
+			}
+			for (const p of pasos) {
+				p.hidden = p.dataset.paso !== ir;
+				if (ir !== "1") continue;
+				delete p.dataset.lista;
+				elegir(p);
+			}
+			document.querySelector<HTMLElement>(`[data-paso="${ir}"] h3`)?.focus();
 		});
 	}
 </script>
