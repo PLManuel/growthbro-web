@@ -2,9 +2,9 @@
 import { correo } from "../config";
 
 const links = [
-	{ text: "Empresas", href: "/empresas" },
-	{ text: "Privacidad", href: "/privacidad" },
-	{ text: "Condiciones", href: "/condiciones" },
+	{ text: "Empresas", href: "/empresas/" },
+	{ text: "Privacidad", href: "/privacidad/" },
+	{ text: "Condiciones", href: "/condiciones/" },
 ];
 ---
 
@@ -12,6 +12,6 @@ const links = [
 	<span>Growthbro · Lima, Perú</span>
 	<div class="flex flex-wrap items-center gap-x-5.5">
 		{links.map((l) => <a href={l.href} class="py-2.5 text-ink underline underline-offset-3">{l.text}</a>)}
-		<a href={`mailto:${correo}`} class="py-2.5 text-ink underline underline-offset-3">{correo}</a>
+		<a href={`mailto:${correo}`} data-umami-event="clic_correo" class="py-2.5 text-ink underline underline-offset-3">{correo}</a>
 	</div>
 </footer>

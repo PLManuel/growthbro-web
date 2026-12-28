@@ -45,7 +45,7 @@ const preguntas = [
 				Equipos de universitarios estudian un problema de tu empresa y te presentan sus propuestas en vivo. Por ahora, participar es gratis.
 			</p>
 			<div class="mt-1.5 flex flex-col items-start gap-2">
-				<a href={enlaceEmpresa} class="btn">Cuéntanos tu problema</a>
+				<a href={enlaceEmpresa} class="btn" data-umami-event="clic_empresa" data-umami-event-seccion="inicio">Cuéntanos tu problema</a>
 				<a href="#como" class="link text-base">Mira cómo funciona</a>
 			</div>
 		</div>
@@ -99,7 +99,7 @@ const preguntas = [
 	<Preguntas preguntas={preguntas} />
 
 	<Cierre titulo="¿Qué problema te gustaría resolver?" texto="Cuéntanoslo en un mensaje. Te diremos si sirve para un reto.">
-		<a href={enlaceEmpresa} class="btn">Cuéntanos tu problema</a>
-		<a href={`mailto:${correo}`} class="link text-white hover:text-on-navy">O escríbenos a {correo}</a>
+		<a href={enlaceEmpresa} class="btn" data-umami-event="clic_empresa" data-umami-event-seccion="cierre">Cuéntanos tu problema</a>
+		<a href={`mailto:${correo}`} data-umami-event="clic_correo" class="link text-white hover:text-on-navy">O escríbenos a {correo}</a>
 	</Cierre>
 </Layout>

@@ -10,6 +10,7 @@ interface Props {
 	empresas?: boolean;
 }
 
+const UMAMI_ID = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
 const { title, description, empresas = false } = Astro.props;
 const imagen = new URL(empresas ? "/og-empresas.png" : "/og.png", Astro.site);
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -38,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		<meta name="twitter:card" content="summary_large_image" />
 		<Font cssVariable="--font-inter" preload />
 		<Font cssVariable="--font-source-serif" preload />
+		{UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID} />}
 	</head>
 	<body>
 		<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-4">Ir al contenido</a>

@@ -67,7 +67,7 @@ const preguntas = [
 				Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.
 			</p>
 			<div class="mt-1.5 flex flex-col items-start gap-2">
-				<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
+				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
 				<a href="#prueba" class="link text-base">Responde una pregunta de un reto, sin registrarte</a>
 			</div>
 		</div>
@@ -222,7 +222,7 @@ const preguntas = [
 	<Preguntas preguntas={preguntas} />
 
 	<Cierre titulo="Hazlo. Demuéstralo." texto="Escríbenos por WhatsApp y prepárate para tu primer reto.">
-		<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
-		<a href="/empresas" class="link text-white hover:text-on-navy">Soy empresa</a>
+		<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="cierre">Empieza gratis</a>
+		<a href="/empresas/" class="link text-white hover:text-on-navy">Soy empresa</a>
 	</Cierre>
 </Layout>

@@ -44,7 +44,7 @@ const opciones = [
 			</div>
 			<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
 				<p class="text-muted">En un reto, esto lo resuelves con tu equipo en 1 semana.</p>
-				<a href={enlaceEstudiante} class="btn">Empieza gratis</a>
+				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="prueba">Empieza gratis</a>
 			</div>
 		</div>
 	</div>
@@ -55,6 +55,7 @@ const opciones = [
 	const botones = prueba.querySelectorAll<HTMLButtonElement>("[data-opcion]");
 	for (const boton of botones) {
 		boton.addEventListener("click", () => {
+			if (prueba.dataset.lista === undefined) window.umami?.track("prueba_respondida", { opcion: boton.dataset.opcion! });
 			prueba.dataset.lista = "";
 			for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
 			for (const r of prueba.querySelectorAll<HTMLElement>("[data-respuesta]")) r.hidden = r.dataset.respuesta !== boton.dataset.opcion;
