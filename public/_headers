@@ -8,7 +8,3 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
-
-# En pruebas: ninguna página sale en Google. Al lanzar de verdad, borrar estas líneas.
-/*
-  X-Robots-Tag: noindex
