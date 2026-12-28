@@ -8,6 +8,6 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Las direcciones de prueba de Cloudflare no salen en Google.
-https://:sitio.:cuenta.workers.dev/*
+# En pruebas: ninguna página sale en Google. Al lanzar de verdad, borrar estas líneas.
+/*
   X-Robots-Tag: noindex

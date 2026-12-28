@@ -13,7 +13,7 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeSc
 - `src/pages/`: una página por archivo.
 - `src/layouts/Layout.astro`: documento base; recibe `title` y `description`.
 - `src/components/`: secciones y piezas que se repiten.
-- `src/config.ts`: enlaces a la app y datos de contacto.
+- `src/config.ts`: datos de contacto.
 - `src/styles/global.css`: Tailwind 4 y los colores y tamaños de la marca. Usa esos nombres, no valores sueltos.
 - `public/`: archivos que se sirven tal cual. `_headers` son las cabeceras de seguridad: un servicio externo nuevo se permite ahí. Una página nueva se suma a `sitemap.xml`.
 - `wrangler.jsonc`: configuración de Cloudflare. No desplegar sin que la persona lo pida.
@@ -23,7 +23,7 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeSc
 
 - Textos en español del Perú, de tú, con frases cortas.
 - No inventar cifras, testimonios, clientes ni alianzas. Todo dato de ejemplo lleva su rótulo.
-- La landing no inicia sesión ni guarda datos personales: solo enlaza a la app.
+- La landing no inicia sesión ni guarda datos personales: el contacto es por WhatsApp o correo.
 - HTML y CSS primero. JavaScript solo donde haya interacción.
 - Accesible: contraste AA, uso con teclado y `prefers-reduced-motion`.
 - El repositorio es público: nada de claves, datos personales ni documentos internos.

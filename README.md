@@ -24,7 +24,7 @@ El sitio abre en `localhost:4321`.
 
 | Comando | Qué hace |
 |---|---|
-| `pnpm build` | Genera el sitio en `dist/` |
+| `pnpm build` | Revisa el código y genera el sitio en `dist/` |
 | `pnpm preview` | Muestra el resultado de `pnpm build` |
 | `node brand/g.mjs` | Regenera el logo y el ícono de la pestaña |
 
@@ -37,6 +37,10 @@ El sitio abre en `localhost:4321`.
 | `brand/` | Logo en SVG y el código que lo dibuja |
 
 Las instrucciones para agentes de código están en [AGENTS.md](AGENTS.md).
+
+## Despliegue
+
+Cada push a `main` se publica automáticamente con Cloudflare Workers Builds. El `name` de `wrangler.jsonc` debe coincidir con el nombre del Worker en Cloudflare.
 
 ## Derechos
 
