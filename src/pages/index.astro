@@ -7,6 +7,7 @@ import miguel from "../assets/equipo/miguel.jpg";
 import valentino from "../assets/equipo/valentino.jpg";
 import Casos from "../components/Casos.astro";
 import Cierre from "../components/Cierre.astro";
+import Laminas from "../components/Laminas.astro";
 import Pasos from "../components/Pasos.astro";
 import Preguntas from "../components/Preguntas.astro";
 import Prueba from "../components/Prueba.astro";
@@ -37,7 +38,7 @@ const rutas = [
 	{ n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad" },
 	{ n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones" },
 ];
-const cursos = ["Microsoft Learn", "Google Cloud", "IBM SkillsBuild", "Stanford Online", "MTPE Empleabilidad", "Santander Open Academy"];
+const cursos = ["Microsoft Learn", "Google Cloud", "IBM SkillsBuild", "MTPE Empleabilidad", "Santander Open Academy"];
 // `encuadre` acerca las fotos de cuerpo entero: ancho, izquierda y arriba, en % del cuadro.
 const equipo = [
 	{ foto: valentino, encuadre: [182, -13, -7], n: "Valentino Llamocca Barraza", r: "Fundador · Infraestructura y Proyectos", li: "https://www.linkedin.com/in/valentino-llamocca-barraza-9a279a315" },
@@ -70,7 +71,7 @@ const preguntas = [
 			</p>
 			<div class="mt-1.5 flex flex-col items-start gap-2">
 				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
-				<a href="#prueba" class="link text-base">Responde una pregunta de un reto, sin registrarte</a>
+				<a href="#prueba" class="link text-base">Haz un mini reto, sin registrarte</a>
 			</div>
 		</div>
 		<div class="grid place-items-center bg-navy px-[clamp(1.25rem,4vw,4rem)] py-[clamp(2.75rem,5vw,4.5rem)]">
@@ -111,6 +112,8 @@ const preguntas = [
 			</ul>
 		</div>
 	</section>
+
+	<Laminas titulo="Esto es lo que entregas el viernes." texto="Cinco láminas, con la conclusión primero. Pásalas y mira qué diría el comité." />
 
 	<Casos />
 

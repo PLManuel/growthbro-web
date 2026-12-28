@@ -1,5 +1,6 @@
 ---
 import Cierre from "../components/Cierre.astro";
+import Laminas from "../components/Laminas.astro";
 import Pasos from "../components/Pasos.astro";
 import Preguntas from "../components/Preguntas.astro";
 import { correo, enlaceEmpresa } from "../config";
@@ -81,6 +82,8 @@ const preguntas = [
 			<Pasos pasos={pasos} class="md:grid-cols-4" />
 		</div>
 	</section>
+
+	<Laminas titulo="Esto es lo que recibes de cada equipo." texto="Cinco láminas, con la conclusión primero. Pásalas y mira qué pregunta el comité." />
 
 	<section class="wrap section-y flex flex-col gap-10">
 		<h2 class="max-w-[16em] text-title">Ideas para tu empresa y gente que ya viste trabajar.</h2>
