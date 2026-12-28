@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Solo en local: documentos internos e instrucciones privadas
+docs/
+CLAUDE.local.md
