@@ -9,11 +9,11 @@ Landing de [Growthbro](https://growthbro.pe): experiencia real antes de tu prime
 
 Los universitarios resuelven en equipo un problema de empresa y defienden su propuesta en vivo, en 1 semana.
 
-**Estado:** en construcción. Los textos están listos y el diseño está en curso.
+**Estado:** en construcción. Las páginas ya están programadas y faltan revisiones antes de publicar.
 
 ## Desarrollo
 
-Hecha con [Astro](https://docs.astro.build). Requiere Node 22.23.4 o superior y [pnpm](https://pnpm.io/es/).
+Hecha con [Astro](https://docs.astro.build) y [Tailwind CSS](https://tailwindcss.com). Requiere Node 22.23.4 o superior y [pnpm](https://pnpm.io/es/).
 
 ```sh
 pnpm install
@@ -32,7 +32,7 @@ El sitio abre en `localhost:4321`.
 
 | Carpeta | Contenido |
 |---|---|
-| `src/` | Páginas y diseño base |
+| `src/` | Páginas, componentes y estilos |
 | `public/` | Archivos que se sirven tal cual |
 | `brand/` | Logo en SVG y el código que lo dibuja |
 

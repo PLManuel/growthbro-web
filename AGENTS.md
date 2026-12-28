@@ -1,6 +1,6 @@
 # growthbro-web
 
-Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro y TypeScript.
+Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeScript y Tailwind 4.
 
 ## Comandos
 
@@ -12,6 +12,9 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro y TypeS
 
 - `src/pages/`: una página por archivo.
 - `src/layouts/Layout.astro`: documento base; recibe `title` y `description`.
+- `src/components/`: secciones y piezas que se repiten.
+- `src/config.ts`: enlaces a la app y datos de contacto.
+- `src/styles/global.css`: Tailwind 4 y los colores y tamaños de la marca. Usa esos nombres, no valores sueltos.
 - `public/`: archivos que se sirven tal cual.
 - `brand/`: la marca. Los SVG y `public/favicon.svg` se generan con `node brand/g.mjs`; no se editan a mano.
 
