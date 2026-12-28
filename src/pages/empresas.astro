@@ -1,0 +1,105 @@
+---
+import Cierre from "../components/Cierre.astro";
+import Pasos from "../components/Pasos.astro";
+import Preguntas from "../components/Preguntas.astro";
+import { correo, enlaceWhatsApp } from "../config";
+import Layout from "../layouts/Layout.astro";
+
+const problemas = [
+	"Vendes más, pero ganas casi lo mismo.",
+	"Los pedidos salen tarde y no sabes dónde se traban.",
+	"Te sobra stock de unas cosas y te falta de otras.",
+	"Tienes datos en Excel y nadie llega a revisarlos.",
+];
+const pasos = [
+	{ cuando: "Antes", titulo: "Nos cuentas el problema", texto: "Lo ordenamos contigo y vemos qué datos se pueden compartir." },
+	{ cuando: "Sábado, 10\u00a0a.\u00a0m.", titulo: "Lo presentas en vivo", texto: "Lo explicas en diez minutos y respondes las preguntas de los equipos.", vivo: true },
+	{ cuando: "Durante la semana", titulo: "Los equipos trabajan", texto: "Growthbro los guía y revisa cada propuesta." },
+	{ cuando: "Sábado siguiente", titulo: "Escuchas las propuestas", texto: "Cada equipo que pasó la revisión presenta en diez minutos. Tú también puedes preguntar.", vivo: true },
+];
+const resultados = [
+	{ t: "Propuestas claras", p: "Cinco láminas por equipo: el problema, la causa, qué hacer y cómo medirlo." },
+	{ t: "Una forma de conocer talento", p: "Ves cómo piensan y cómo responden, no solo su CV." },
+	{ t: "La opción de seguir", p: "Puedes elegir a 1 o 2 equipos para avanzar 2 semanas más. Si su trabajo te sirve, les firmas una carta." },
+];
+const preguntas = [
+	{ q: "¿Cuánto cuesta?", a: "Por ahora, nada. Si eso cambia, te lo diremos antes de empezar." },
+	{ q: "¿Necesito tener datos?", a: "Ayudan, pero no son obligatorios. Podemos empezar con lo que tengas en Excel." },
+	{ q: "¿Quién verá la información de mi empresa?", a: "Los equipos del reto y Growthbro. Antes de compartirla, quitamos o cambiamos los datos que nos indiques. Si algo no puede salir de tu empresa, no lo envíes." },
+	{ q: "¿Aparecerá el nombre de mi empresa?", a: "Solo si nos autorizas. Si no, mostramos únicamente el rubro." },
+	{ q: "¿Tengo que contratar a alguien?", a: "No. Si te interesa un estudiante, le pedimos permiso antes de darte su contacto." },
+	{ q: "¿Y si ninguna propuesta me sirve?", a: "Puede pasar: son estudiantes y es 1 semana. No tienes que aplicar ninguna." },
+];
+---
+
+<Layout
+	empresas
+	title="Growthbro para empresas · Trae un problema, escucha propuestas"
+	description="Equipos de universitarios estudian un problema de tu empresa y te presentan sus propuestas en vivo en 1 semana."
+>
+	<section class="grid md:grid-cols-2">
+		<div class="flex w-full max-w-150 flex-col items-start gap-5.5 px-5 py-[clamp(2.5rem,4.6vw,5rem)] md:justify-self-end md:pr-[clamp(1.25rem,4vw,3.5rem)]">
+			<p class="text-[0.9375rem] font-semibold text-muted">Para empresas</p>
+			<h1 class="text-[clamp(2.375rem,4.5vw,3.75rem)] leading-[1.05] tracking-tight">Trae un problema. En 1 semana escuchas propuestas.</h1>
+			<p class="max-w-[32em] text-[clamp(1.0625rem,1.5vw,1.25rem)] text-muted">
+				Equipos de universitarios estudian un problema de tu empresa y te presentan sus propuestas en vivo. Por ahora, participar es gratis.
+			</p>
+			<div class="mt-1.5 flex flex-col items-start gap-2">
+				<a href={enlaceWhatsApp} class="btn">Cuéntanos tu problema</a>
+				<a href="#como" class="link text-base">Mira cómo funciona</a>
+			</div>
+		</div>
+		<div class="grid place-items-center bg-navy px-[clamp(1.25rem,4vw,4rem)] py-[clamp(2.75rem,5vw,4.5rem)] text-white">
+			<figure class="flex w-full max-w-125 flex-col gap-4">
+				<div class="mr-[12%] rounded-2xl rounded-bl-none bg-navy-soft p-6">
+					<p class="text-sm text-on-navy">Lo que nos cuentas</p>
+					<p class="mt-1.5 text-lg leading-[1.45]">«Los pedidos salen tarde y no sabemos dónde se traban».</p>
+				</div>
+				<div class="ml-[12%] rounded-md bg-white p-6 text-ink">
+					<p class="text-sm text-muted">Lo que te propone un equipo</p>
+					<p class="mt-2.5 font-serif text-[clamp(1.375rem,2.1vw,1.6875rem)] leading-[1.18] font-semibold tracking-[-0.015em]">El pedido no demora en cocina. Demora al armarlo.</p>
+					<p class="mt-3.5 border-t border-line pt-3.5 text-base">Una persona fija en armado durante la hora punta.</p>
+				</div>
+				<figcaption class="text-sm text-on-navy">Ejemplo. No corresponde a una empresa real.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-[1fr_1.7fr]">
+		<h2 class="text-title">¿Te suena alguno?</h2>
+		<div class="flex flex-col gap-6">
+			<ul class="border-b border-line">
+				{problemas.map((p) => <li class="border-t border-line py-5 font-serif text-[clamp(1.375rem,2.1vw,1.6875rem)] leading-[1.22] font-semibold tracking-[-0.01em] text-balance">{p}</li>)}
+			</ul>
+			<p class="text-muted">No es para urgencias ni para trabajos que exijan la firma de un especialista.</p>
+		</div>
+	</section>
+
+	<section id="como" class="bg-cream">
+		<div class="wrap section-y flex flex-col gap-[clamp(2rem,4vw,3.25rem)]">
+			<h2 class="max-w-[16em] text-title">Tú pones el problema. Nosotros organizamos el resto.</h2>
+			<Pasos pasos={pasos} class="md:grid-cols-4" />
+		</div>
+	</section>
+
+	<section class="wrap section-y flex flex-col gap-10">
+		<h2 class="max-w-[16em] text-title">Ideas para tu empresa y gente que ya viste trabajar.</h2>
+		<ul class="grid gap-x-10 gap-y-7 md:grid-cols-3">
+			{
+				resultados.map((r) => (
+					<li class="border-t-2 border-navy pt-5">
+						<h3 class="mb-1.5 text-xl font-semibold">{r.t}</h3>
+						<p class="text-muted">{r.p}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<Preguntas preguntas={preguntas} />
+
+	<Cierre titulo="¿Qué problema te gustaría resolver?" texto="Cuéntanoslo en un mensaje. Te diremos si sirve para un reto.">
+		<a href={enlaceWhatsApp} class="btn">Cuéntanos tu problema</a>
+		<a href={`mailto:${correo}`} class="link text-white hover:text-on-navy">O escríbenos a {correo}</a>
+	</Cierre>
+</Layout>

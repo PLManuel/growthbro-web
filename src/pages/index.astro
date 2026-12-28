@@ -1,12 +1,228 @@
 ---
+import { Image } from "astro:assets";
+import Firma from "../../brand/firma.svg";
+import gianfranco from "../assets/equipo/gianfranco.jpg";
+import jorge from "../assets/equipo/jorge.jpg";
+import miguel from "../assets/equipo/miguel.jpg";
+import valentino from "../assets/equipo/valentino.jpg";
+import Cierre from "../components/Cierre.astro";
+import Pasos from "../components/Pasos.astro";
+import Preguntas from "../components/Preguntas.astro";
+import Prueba from "../components/Prueba.astro";
+import Sello from "../components/Sello.astro";
+import { app } from "../config";
 import Layout from "../layouts/Layout.astro";
+
+const barras = [
+	{ n: "Pedido", min: 2 },
+	{ n: "Cocina", min: 6 },
+	{ n: "Armado", min: 9 },
+	{ n: "Entrega", min: 3 },
+];
+const semana = [
+	{ cuando: "Sábado", titulo: "Conoces el reto", texto: "Te presentamos el problema en vivo y haces tus preguntas.", vivo: true },
+	{ cuando: "Domingo a jueves", titulo: "Buscas la causa y armas tu propuesta", texto: "Avanzas con tu equipo, una guía paso a paso y cursos gratis." },
+	{ cuando: "Viernes, 6\u00a0p.\u00a0m.", titulo: "Entregas", texto: "Subes tu propuesta en cinco láminas." },
+	{ cuando: "Sábado", titulo: "Defiendes en vivo", texto: "Presentas en diez minutos y luego respondes preguntas.", vivo: true },
+];
+const logros = [
+	{ t: "Sello Validado", p: "Tu equipo entregó a tiempo y su propuesta pasó nuestra revisión." },
+	{ t: "Sello Defendido", p: "Tu equipo presentó en vivo, respondió preguntas y aprobó." },
+	{ t: "Carta firmada por la empresa", p: "Solo en casos reales. La empresa puede elegir a 1 o 2 equipos para seguir 2 semanas y firmar una carta sobre su trabajo." },
+];
+const rutas = [
+	{ n: "Operaciones", q: "Por qué un pedido demora o se pierde material", a: "Ingeniería Industrial y otras ingenierías" },
+	{ n: "Data y BI", q: "Qué dicen los datos sobre dónde se pierde dinero", a: "Sistemas, Software y Datos" },
+	{ n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad" },
+	{ n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones" },
+];
+// `encuadre` acerca cada foto al rostro: ancho, izquierda y arriba, en % del cuadro.
+const equipo = [
+	{ foto: valentino, encuadre: [421, -78, -44], n: "Valentino Llamocca Barraza", r: "Fundador · Infraestructura y Proyectos", li: "https://www.linkedin.com/in/valentino-llamocca-barraza-9a279a315" },
+	{ foto: miguel, encuadre: [125, -18, -5], n: "Miguel Reynaga", r: "Ingeniería y Operaciones", li: "https://www.linkedin.com/in/miguel-reynaga/" },
+	{ foto: gianfranco, encuadre: [333, -123, -50], n: "Gianfranco Hinojosa", r: "Data, IA y Transformación Digital", li: "https://www.linkedin.com/in/gianfrancohinojosa/" },
+	{ foto: jorge, encuadre: [125, -12.5, 0], n: "Jorge Luis Valderrama Soto", r: "Mentoría y Ecosistema", li: "https://www.linkedin.com/in/jorge-luis-valderrama-soto/" },
+];
+const preguntas = [
+	{ q: "¿Quién puede participar?", a: "Universitarios de cualquier carrera y ciclo, y también egresados." },
+	{ q: "¿Cuánto cuesta?", a: "Nada. Los retos, los cursos y el portafolio son gratis para universitarios." },
+	{ q: "¿Necesito experiencia?", a: "No. Tienes una guía con ejemplos resueltos y cursos para lo que te falte." },
+	{ q: "¿Y si no tengo equipo?", a: "Los equipos son de 2 a 4 personas. Puedes invitar a tus amigos o unirte con otros inscritos. Si no encuentras, te ayudamos." },
+	{ q: "¿Cuánto tiempo me toma?", a: "La guía está pensada para unas 9 horas, repartidas de sábado a sábado. Puede variar según tu experiencia y cómo se organice tu equipo. Las sesiones en vivo van aparte." },
+	{ q: "¿Y si no apruebo la defensa?", a: "Te llevas los comentarios del comité y puedes intentarlo en otro reto." },
+	{ q: "¿Los problemas son reales?", a: "Los retos marcados como «Caso real» vienen de empresas peruanas. También hay casos de práctica con empresas ficticias, y siempre lo indicamos." },
+	{ q: "¿Me garantiza un trabajo?", a: "No. Te da experiencia y pruebas de tu trabajo para postular mejor." },
+];
 ---
 
 <Layout
 	title="Growthbro · Experiencia real antes de tu primer empleo"
 	description="Resuelve en equipo un problema de empresa y defiende tu propuesta en vivo en 1 semana. Gratis para universitarios."
 >
-	<main>
-		<h1>Experiencia real antes de tu primer empleo.</h1>
-	</main>
+	<section class="grid md:grid-cols-2">
+		<div class="flex w-full max-w-150 flex-col items-start gap-5.5 px-5 py-[clamp(2.5rem,4.6vw,5rem)] md:justify-self-end md:pr-[clamp(1.25rem,4vw,3.5rem)]">
+			<p class="text-[0.9375rem] font-semibold text-muted">Para universitarios · 1 semana</p>
+			<h1 class="text-hero tracking-tight">Experiencia real antes de tu primer empleo.</h1>
+			<p class="max-w-[32em] text-[clamp(1.0625rem,1.5vw,1.25rem)] text-muted">
+				Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.
+			</p>
+			<div class="mt-1.5 flex flex-col items-start gap-2">
+				<a href={app.registro} data-src class="btn">Empieza gratis</a>
+				<a href="#prueba" class="link text-base">Responde una pregunta de un reto, sin registrarte</a>
+			</div>
+		</div>
+		<div class="grid place-items-center bg-navy px-[clamp(1.25rem,4vw,4rem)] py-[clamp(2.75rem,5vw,4.5rem)]">
+			<div class="relative w-full max-w-125 pb-14.5">
+				<div class="flex flex-col gap-4.5 rounded-md bg-white p-[clamp(1.25rem,2.6vw,2.125rem)]">
+					<p class="flex justify-between gap-3 text-[0.8125rem] text-muted"><span>Lámina 1 de 5</span><span>Ejemplo</span></p>
+					<p class="font-serif text-[clamp(1.4375rem,2.2vw,1.8125rem)] leading-[1.15] font-semibold tracking-[-0.015em]">El pedido no demora en cocina. Demora al armarlo.</p>
+					<ul class="flex flex-col gap-2.5 text-sm">
+						{
+							barras.map((b) => (
+								<li class="grid grid-cols-[62px_1fr_48px] items-center gap-2.5">
+									<span>{b.n}</span>
+									<span class:list={["h-6", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%`} />
+									<span class="text-right font-semibold">{b.min} min</span>
+								</li>
+							))
+						}
+					</ul>
+					<p class="pr-32 pb-1.5 text-sm text-muted">Propuesta: una persona fija en armado durante la hora punta.</p>
+				</div>
+				<div class="absolute -right-1 bottom-0"><Sello /></div>
+			</div>
+		</div>
+	</section>
+
+	<Prueba />
+
+	<section id="como" class="wrap section-y flex flex-col gap-[clamp(2rem,4vw,3.25rem)]">
+		<div class="flex flex-col gap-3">
+			<h2 class="text-title">Un reto, de sábado a sábado.</h2>
+			<p class="text-lg text-muted">Nos conectamos los sábados a las 10&nbsp;a.&nbsp;m., hora de Lima.</p>
+		</div>
+		<Pasos pasos={semana} class="md:grid-cols-[1fr_1.7fr_1fr_1fr]" />
+	</section>
+
+	<section id="sabado" class="bg-navy text-white">
+		<div class="wrap section-y grid items-center gap-x-18 gap-y-10 md:grid-cols-[1fr_1.5fr]">
+			<div class="flex flex-col gap-4">
+				<p class="text-[0.9375rem] font-semibold text-[#b9c8ff]">En vivo, por videollamada</p>
+				<h2 class="text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.06]">Diez minutos para defender tu idea.</h2>
+				<p class="text-lg text-on-navy">Tu equipo presenta, el comité de Growthbro pregunta y te vas con comentarios para mejorar.</p>
+			</div>
+			<figure class="flex flex-col gap-3">
+				<div role="img" aria-label="Ilustración de una videollamada: un equipo comparte su lámina y el comité de Growthbro pregunta" class="grid gap-2.5 rounded-[14px] bg-navy-soft p-2.5 sm:grid-cols-[2.4fr_1fr]">
+					<div class="flex flex-col gap-4.5 rounded-lg bg-white p-[clamp(1.125rem,2.4vw,1.875rem)] text-ink">
+						<span class="font-serif text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.2] font-semibold">Con una persona fija en armado, el pedido sale antes.</span>
+						<div class="flex flex-col gap-3 text-sm">
+							<div class="flex flex-col gap-1"><span>Hoy: 20 min</span><span class="h-7.5 bg-on-navy"></span></div>
+							<div class="flex flex-col gap-1"><span>Meta: 14 min</span><span class="h-7.5 w-[70%] bg-navy"></span></div>
+						</div>
+					</div>
+					<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
+						<div class="relative min-h-31 overflow-hidden rounded-lg bg-[#1b3d54]">
+							<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 size-full"><g fill="#7f9bad"><circle cx="50" cy="55" r="17" /><path d="M20 112c0-24 13-36 30-36s30 12 30 36z" /></g><g fill="#a9becb"><circle cx="106" cy="50" r="18" /><path d="M72 112c0-27 15-40 34-40s34 13 34 40z" /></g></svg>
+							<span class="absolute bottom-2 left-2 rounded bg-navy px-2 py-0.5 text-[0.8125rem]">Equipo</span>
+						</div>
+						<div class="relative min-h-31 overflow-hidden rounded-lg border-2 border-[#7c97ff] bg-[#1b3d54]">
+							<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 size-full"><g fill="#b9c8ff"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
+							<span class="absolute bottom-2 left-2 rounded bg-navy px-2 py-0.5 text-[0.8125rem]">Comité</span>
+						</div>
+					</div>
+				</div>
+				<figcaption class="text-sm text-on-navy">Ilustración con datos de ejemplo.</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section id="logros" class="wrap section-y grid items-center gap-x-22 gap-y-12 md:grid-cols-[1.3fr_1fr]">
+		<div class="flex flex-col gap-4">
+			<h2 class="text-title">Algo que puedes mostrar en una entrevista.</h2>
+			<p class="text-lg text-muted">Growthbro revisa tu trabajo y respalda cada resultado con un sello.</p>
+			<div class="mt-3 border-b border-line">
+				{
+					logros.map((l) => (
+						<div class="border-t border-line py-4.5">
+							<h3 class="mb-1 text-xl font-semibold">{l.t}</h3>
+							<p class="text-muted">{l.p}</p>
+						</div>
+					))
+				}
+			</div>
+			<p>Tus sellos aparecen en un portafolio con enlace propio, para tu CV o LinkedIn.</p>
+		</div>
+		<figure class="flex flex-col gap-3">
+			<div class="overflow-hidden rounded-md border border-line bg-cream">
+				<div class="bg-navy p-6.5 text-white">
+					<p class="font-serif text-[1.6875rem] leading-[1.15] font-semibold">Tu nombre</p>
+					<p class="mt-1.5 text-[0.9375rem] text-on-navy">Tu carrera · Ruta Operaciones</p>
+				</div>
+				<div class="flex flex-col gap-4.5 p-6.5">
+					<div>
+						<p class="text-sm text-muted">Reto de práctica</p>
+						<p class="mt-1 text-[1.1875rem] leading-[1.35] font-semibold">Reducir la demora de los pedidos en hora punta</p>
+					</div>
+					<div class="flex items-center gap-4">
+						<span class="grid size-19 shrink-0 -rotate-9 place-items-center rounded-full bg-brand"><Firma width="44" height="31" aria-hidden="true" class="[&_path]:fill-white" /></span>
+						<div>
+							<p class="font-semibold">Sello Defendido</p>
+							<p class="text-[0.9375rem] text-muted">Verificado por Growthbro</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<figcaption class="text-sm text-muted">Ejemplo. No corresponde a un estudiante real.</figcaption>
+		</figure>
+	</section>
+
+	<section id="rutas" class="bg-cream">
+		<div class="wrap section-y flex flex-col gap-9">
+			<div class="flex flex-col gap-3">
+				<h2 class="text-title">Hay un problema para lo que estudias.</h2>
+				<p class="text-lg text-muted">Al registrarte, te sugerimos una ruta según tu carrera. Tú decides cuál seguir.</p>
+			</div>
+			<ul class="border-b border-line">
+				{
+					rutas.map((r) => (
+						<li class="grid items-baseline gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-[1fr_2.4fr_1.4fr]">
+							<h3 class="text-lg font-semibold">{r.n}</h3>
+							<p class="font-serif text-[clamp(1.375rem,2.1vw,1.6875rem)] leading-[1.22] font-semibold tracking-[-0.01em] text-balance">{r.q}</p>
+							<p class="text-base text-muted">{r.a}</p>
+						</li>
+					))
+				}
+			</ul>
+			<p class="font-medium">¿Estudias otra carrera? También puedes participar.</p>
+		</div>
+	</section>
+
+	<section id="equipo" class="wrap section-y flex flex-col gap-9">
+		<div class="flex flex-col gap-3">
+			<h2 class="text-title">Quiénes estamos detrás.</h2>
+			<p class="text-lg text-muted">Preparamos los retos, revisamos tu trabajo y te acompañamos los sábados.</p>
+		</div>
+		<ul class="grid grid-cols-2 gap-x-4.5 gap-y-7 md:grid-cols-4">
+			{
+				equipo.map((m) => (
+					<li class="flex flex-col gap-1">
+						<div class="relative mb-2 aspect-square overflow-hidden rounded-md bg-mist">
+							<Image src={m.foto} alt={`Foto de ${m.n}`} class="absolute h-auto max-w-none grayscale" style={`width:${m.encuadre[0]}%;left:${m.encuadre[1]}%;top:${m.encuadre[2]}%`} />
+						</div>
+						<h3 class="leading-[1.3] font-semibold">{m.n}</h3>
+						<p class="text-[0.9375rem] leading-[1.45] text-muted">{m.r}</p>
+						<a href={m.li} aria-label={`LinkedIn de ${m.n}`} class="link self-start text-[0.9375rem]">LinkedIn</a>
+					</li>
+				))
+			}
+		</ul>
+		<p class="border-t border-line pt-6">Ya participan estudiantes de UTP, UPN, U. Autónoma, San Marcos, UNI y La Molina.</p>
+	</section>
+
+	<Preguntas preguntas={preguntas} />
+
+	<Cierre titulo="Hazlo. Demuéstralo." texto="Regístrate gratis y prepárate para tu primer reto.">
+		<a href={app.registro} data-src class="btn">Empieza gratis</a>
+		<a href="/empresas" data-src class="link text-white hover:text-on-navy">Soy empresa</a>
+	</Cierre>
 </Layout>
