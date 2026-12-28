@@ -5,6 +5,7 @@ import gianfranco from "../assets/equipo/gianfranco.jpg";
 import jorge from "../assets/equipo/jorge.jpg";
 import miguel from "../assets/equipo/miguel.jpg";
 import valentino from "../assets/equipo/valentino.jpg";
+import Casos from "../components/Casos.astro";
 import Cierre from "../components/Cierre.astro";
 import Pasos from "../components/Pasos.astro";
 import Preguntas from "../components/Preguntas.astro";
@@ -36,12 +37,13 @@ const rutas = [
 	{ n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad" },
 	{ n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones" },
 ];
-// `encuadre` acerca cada foto al rostro: ancho, izquierda y arriba, en % del cuadro.
+const cursos = ["Microsoft Learn", "Google Cloud", "IBM SkillsBuild", "Stanford Online", "MTPE Empleabilidad", "Santander Open Academy"];
+// `encuadre` acerca las fotos de cuerpo entero: ancho, izquierda y arriba, en % del cuadro.
 const equipo = [
-	{ foto: valentino, encuadre: [421, -78, -44], n: "Valentino Llamocca Barraza", r: "Fundador · Infraestructura y Proyectos", li: "https://www.linkedin.com/in/valentino-llamocca-barraza-9a279a315" },
-	{ foto: miguel, encuadre: [125, -18, -5], n: "Miguel Reynaga", r: "Ingeniería y Operaciones", li: "https://www.linkedin.com/in/miguel-reynaga/" },
-	{ foto: gianfranco, encuadre: [333, -123, -50], n: "Gianfranco Hinojosa", r: "Data, IA y Transformación Digital", li: "https://www.linkedin.com/in/gianfrancohinojosa/" },
-	{ foto: jorge, encuadre: [125, -12.5, 0], n: "Jorge Luis Valderrama Soto", r: "Mentoría y Ecosistema", li: "https://www.linkedin.com/in/jorge-luis-valderrama-soto/" },
+	{ foto: valentino, encuadre: [182, -13, -7], n: "Valentino Llamocca Barraza", r: "Fundador · Infraestructura y Proyectos", li: "https://www.linkedin.com/in/valentino-llamocca-barraza-9a279a315" },
+	{ foto: miguel, encuadre: [100, 0, 0], n: "Miguel Reynaga", r: "Ingeniería y Operaciones", li: "https://www.linkedin.com/in/miguel-reynaga/" },
+	{ foto: gianfranco, encuadre: [167, -37, -13], n: "Gianfranco Hinojosa", r: "Data, IA y Transformación Digital", li: "https://www.linkedin.com/in/gianfrancohinojosa/" },
+	{ foto: jorge, encuadre: [100, 0, 0], n: "Jorge Luis Valderrama Soto", r: "Mentoría y Ecosistema", li: "https://www.linkedin.com/in/jorge-luis-valderrama-soto/" },
 ];
 const preguntas = [
 	{ q: "¿Quién puede participar?", a: "Universitarios de cualquier carrera y ciclo, y también egresados." },
@@ -78,10 +80,10 @@ const preguntas = [
 					<p class="font-serif text-[clamp(1.4375rem,2.2vw,1.8125rem)] leading-[1.15] font-semibold tracking-[-0.015em]">El pedido no demora en cocina. Demora al armarlo.</p>
 					<ul class="flex flex-col gap-2.5 text-sm">
 						{
-							barras.map((b) => (
+							barras.map((b, i) => (
 								<li class="grid grid-cols-[62px_1fr_48px] items-center gap-2.5">
 									<span>{b.n}</span>
-									<span class:list={["h-6", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%`} />
+									<span class:list={["load-grow h-6", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%;animation-delay:${i * 100}ms`} />
 									<span class="text-right font-semibold">{b.min} min</span>
 								</li>
 							))
@@ -89,7 +91,7 @@ const preguntas = [
 					</ul>
 					<p class="pr-32 pb-1.5 text-sm text-muted">Propuesta: una persona fija en armado durante la hora punta.</p>
 				</div>
-				<div class="absolute -right-1 bottom-0"><Sello /></div>
+				<div class="load-stamp absolute -right-1 bottom-0"><Sello /></div>
 			</div>
 		</div>
 	</section>
@@ -102,7 +104,15 @@ const preguntas = [
 			<p class="text-lg text-muted">Nos conectamos los sábados a las 10&nbsp;a.&nbsp;m., hora de Lima.</p>
 		</div>
 		<Pasos pasos={semana} class="md:grid-cols-[1fr_1.7fr_1fr_1fr]" />
+		<div class="border-t border-line pt-6">
+			<p class="text-muted">Los cursos gratis que te sugerimos son de:</p>
+			<ul class="mt-2.5 flex flex-wrap gap-x-7 gap-y-1.5 text-lg font-semibold">
+				{cursos.map((c) => <li>{c}</li>)}
+			</ul>
+		</div>
 	</section>
+
+	<Casos />
 
 	<section id="sabado" class="bg-navy text-white">
 		<div class="wrap section-y grid items-center gap-x-18 gap-y-10 md:grid-cols-[1fr_1.5fr]">
@@ -117,7 +127,7 @@ const preguntas = [
 						<span class="font-serif text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.2] font-semibold">Con una persona fija en armado, el pedido sale antes.</span>
 						<div class="flex flex-col gap-3 text-sm">
 							<div class="flex flex-col gap-1"><span>Hoy: 20 min</span><span class="h-7.5 bg-on-navy"></span></div>
-							<div class="flex flex-col gap-1"><span>Meta: 14 min</span><span class="h-7.5 w-[70%] bg-navy"></span></div>
+							<div class="flex flex-col gap-1"><span>Meta: 14 min</span><span class="view-shrink h-7.5 w-[70%] bg-navy"></span></div>
 						</div>
 					</div>
 					<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
@@ -143,7 +153,7 @@ const preguntas = [
 			<div class="mt-3 border-b border-line">
 				{
 					logros.map((l) => (
-						<div class="border-t border-line py-4.5">
+						<div class="reveal border-t border-line py-4.5">
 							<h3 class="mb-1 text-xl font-semibold">{l.t}</h3>
 							<p class="text-muted">{l.p}</p>
 						</div>
@@ -153,7 +163,7 @@ const preguntas = [
 			<p>Tus sellos aparecen en un portafolio con enlace propio, para tu CV o LinkedIn.</p>
 		</div>
 		<figure class="flex flex-col gap-3">
-			<div class="overflow-hidden rounded-md border border-line bg-cream">
+			<div class="overflow-clip rounded-md border border-line bg-cream">
 				<div class="bg-navy p-6.5 text-white">
 					<p class="font-serif text-[1.6875rem] leading-[1.15] font-semibold">Tu nombre</p>
 					<p class="mt-1.5 text-[0.9375rem] text-on-navy">Tu carrera · Ruta Operaciones</p>
@@ -164,7 +174,7 @@ const preguntas = [
 						<p class="mt-1 text-[1.1875rem] leading-[1.35] font-semibold">Reducir la demora de los pedidos en hora punta</p>
 					</div>
 					<div class="flex items-center gap-4">
-						<span class="grid size-19 shrink-0 -rotate-9 place-items-center rounded-full bg-brand"><Firma width="44" height="31" aria-hidden="true" class="[&_path]:fill-white" /></span>
+						<span class="view-stamp grid size-19 shrink-0 -rotate-9 place-items-center rounded-full bg-brand"><Firma width="44" height="31" aria-hidden="true" class="[&_path]:fill-white" /></span>
 						<div>
 							<p class="font-semibold">Sello Defendido</p>
 							<p class="text-[0.9375rem] text-muted">Verificado por Growthbro</p>
@@ -185,7 +195,7 @@ const preguntas = [
 			<ul class="border-b border-line">
 				{
 					rutas.map((r) => (
-						<li class="grid items-baseline gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-[1fr_2.4fr_1.4fr]">
+						<li class="reveal grid items-baseline gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-[1fr_2.4fr_1.4fr]">
 							<h3 class="text-lg font-semibold">{r.n}</h3>
 							<p class="font-serif text-[clamp(1.375rem,2.1vw,1.6875rem)] leading-[1.22] font-semibold tracking-[-0.01em] text-balance">{r.q}</p>
 							<p class="text-base text-muted">{r.a}</p>
@@ -205,9 +215,9 @@ const preguntas = [
 		<ul class="grid grid-cols-2 gap-x-4.5 gap-y-7 md:grid-cols-4">
 			{
 				equipo.map((m) => (
-					<li class="flex flex-col gap-1">
-						<div class="relative mb-2 aspect-square overflow-hidden rounded-md bg-mist">
-							<Image src={m.foto} alt={`Foto de ${m.n}`} class="absolute h-auto max-w-none grayscale" style={`width:${m.encuadre[0]}%;left:${m.encuadre[1]}%;top:${m.encuadre[2]}%`} />
+					<li class="reveal flex flex-col gap-1">
+						<div class="relative mb-2 aspect-square overflow-hidden rounded-md bg-mist outline -outline-offset-1 outline-line">
+							<Image src={m.foto} alt={`Foto de ${m.n}`} class="absolute h-auto max-w-none" style={`width:${m.encuadre[0]}%;left:${m.encuadre[1]}%;top:${m.encuadre[2]}%`} />
 						</div>
 						<h3 class="leading-[1.3] font-semibold">{m.n}</h3>
 						<p class="text-[0.9375rem] leading-[1.45] text-muted">{m.r}</p>

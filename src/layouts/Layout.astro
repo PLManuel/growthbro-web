@@ -42,7 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 		{UMAMI_ID && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={UMAMI_ID} />}
 	</head>
 	<body>
-		<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-4">Ir al contenido</a>
+		<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-30 focus:bg-white focus:p-4">Ir al contenido</a>
 		<Header empresas={empresas} />
 		<main id="contenido">
 			<slot />
