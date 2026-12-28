@@ -40,7 +40,9 @@ Las instrucciones para agentes de código están en [AGENTS.md](AGENTS.md).
 
 ## Despliegue
 
-Cada push a `main` se publica automáticamente con Cloudflare Workers Builds. El `name` de `wrangler.jsonc` debe coincidir con el nombre del Worker en Cloudflare.
+Cada push a `main` se publica automáticamente con Cloudflare Workers Builds. El `name` de `wrangler.jsonc` debe coincidir con el nombre del Worker en Cloudflare. El dominio también se define en ese archivo.
+
+Las visitas se miden con [Umami](https://umami.is), sin cookies. `PUBLIC_UMAMI_ID` va en Cloudflare como variable de build: sin ella, el sitio se publica sin medición.
 
 ## Derechos
 

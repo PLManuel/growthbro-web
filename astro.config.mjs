@@ -5,7 +5,6 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://growthbro.pe',
-	trailingSlash: 'never',
 	// Los scripts van en archivos propios, nunca dentro del HTML: así lo exige la CSP de public/_headers.
 	vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 	fonts: [
