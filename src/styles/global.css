@@ -30,7 +30,11 @@
 
 @layer base {
 	html {
-		scroll-padding-top: 1.5rem;
+		/* Alto de la cabecera fija. */
+		scroll-padding-top: 4.25rem;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-brand) #fff;
+		-webkit-tap-highlight-color: transparent;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -50,6 +54,11 @@
 
 	p {
 		@apply text-pretty;
+	}
+
+	::selection {
+		background-color: var(--color-brand);
+		color: #fff;
 	}
 
 	:focus-visible {
@@ -75,9 +84,180 @@
 }
 
 @utility btn {
-	@apply inline-flex min-h-13 items-center justify-center rounded-full bg-brand px-7 py-3 text-center font-semibold text-white hover:bg-brand-dark;
+	@apply inline-flex min-h-13 items-center justify-center rounded-full bg-brand px-7 py-3 text-center font-semibold text-white transition-[background-color,scale] duration-200 hover:bg-brand-dark motion-safe:active:scale-97;
 }
 
 @utility link {
 	@apply inline-block py-2.5 font-semibold text-brand underline underline-offset-4 hover:text-brand-dark;
+}
+
+@utility nav-link {
+	@apply bg-[linear-gradient(currentColor,currentColor)] bg-size-[0%_1px] bg-position-[0_calc(100%-0.5rem)] bg-no-repeat py-2.5 transition-[background-size] duration-300 hover:bg-size-[100%_1px] motion-reduce:transition-none;
+}
+
+/*
+ * Movimiento, solo con CSS. Sin soporte o con movimiento reducido, todo se ve en su estado final.
+ * La línea de tiempo va en una variable: si no, el minificador la junta en `animation` y el navegador la descarta.
+ */
+@keyframes reveal {
+	from {
+		opacity: 0;
+		translate: 0 2rem;
+	}
+}
+
+@keyframes grow {
+	from {
+		scale: 0 1;
+	}
+}
+
+@keyframes stamp {
+	from {
+		opacity: 0;
+		scale: 1.6;
+	}
+}
+
+@keyframes header-line {
+	from {
+		border-color: transparent;
+	}
+}
+
+@keyframes shrink {
+	from {
+		width: 100%;
+	}
+}
+
+/* Aparece al entrar en pantalla; los hermanos de una fila, en cascada. */
+@utility reveal {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			--linea: view();
+			animation: reveal ease-out both;
+			animation-timeline: var(--linea);
+			animation-range: entry 0% cover 22%;
+
+			&:nth-child(4n + 2) {
+				animation-range: entry 12% cover 25%;
+			}
+			&:nth-child(4n + 3) {
+				animation-range: entry 24% cover 28%;
+			}
+			&:nth-child(4n + 4) {
+				animation-range: entry 36% cover 31%;
+			}
+		}
+	}
+}
+
+/* Línea superior que se dibuja de izquierda a derecha. Reemplaza a border-t. */
+@utility line-draw {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto;
+		height: 2px;
+		background: var(--color-navy);
+		transform-origin: left;
+
+		@media (prefers-reduced-motion: no-preference) {
+			@supports (animation-timeline: view()) {
+				--linea: view();
+				animation: grow ease-out both;
+				animation-timeline: var(--linea);
+				animation-range: entry 100% cover 40%;
+			}
+		}
+	}
+}
+
+/* Al cargar: las barras crecen y luego cae el sello. */
+@utility load-grow {
+	transform-origin: left;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+}
+
+@utility load-stamp {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: stamp 0.35s cubic-bezier(0.3, 0, 0.2, 1) 0.9s both;
+	}
+}
+
+@utility appear {
+	@media (prefers-reduced-motion: no-preference) {
+		animation: reveal 0.35s ease-out both;
+	}
+}
+
+@utility view-stamp {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			--linea: view();
+			animation: stamp ease-in both;
+			animation-timeline: var(--linea);
+			animation-range: entry 100% cover 30%;
+		}
+	}
+}
+
+/* De «hoy» a «meta»: la barra se acorta. */
+@utility view-shrink {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			--linea: view();
+			animation: shrink ease-in-out both;
+			animation-timeline: var(--linea);
+			animation-range: cover 15% cover 38%;
+		}
+	}
+}
+
+@utility header-line {
+	border-bottom: 1px solid var(--color-line);
+
+	@supports (animation-timeline: scroll()) {
+		--linea: scroll(root);
+		animation: header-line linear both;
+		animation-timeline: var(--linea);
+		animation-range: 0 6rem;
+	}
+}
+
+/* Avance de lectura bajo la cabecera. Sin soporte no se muestra. */
+@utility reading-progress {
+	display: none;
+
+	@supports (animation-timeline: scroll()) {
+		display: block;
+		transform-origin: left;
+		--linea: scroll(root);
+		animation: grow linear both;
+		animation-timeline: var(--linea);
+	}
+}
+
+/* Las respuestas se abren con suavidad (Chromium); en otros navegadores, de inmediato. */
+@utility details-smooth {
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (interpolate-size: allow-keywords) {
+			interpolate-size: allow-keywords;
+
+			&::details-content {
+				block-size: 0;
+				overflow-y: clip;
+				transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+			}
+			&[open]::details-content {
+				block-size: auto;
+			}
+		}
+	}
 }
