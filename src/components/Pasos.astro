@@ -1,0 +1,20 @@
+---
+interface Props {
+	pasos: { cuando: string; titulo: string; texto: string; vivo?: boolean }[];
+	class?: string;
+}
+
+const { pasos, class: cols } = Astro.props;
+---
+
+<ol class:list={["grid gap-x-1.5 gap-y-7", cols]}>
+	{
+		pasos.map((p) => (
+			<li class="flex flex-col gap-2">
+				<span class:list={["px-4 py-3 text-base font-semibold", p.vivo ? "bg-navy text-white" : "bg-mist"]}>{p.cuando}</span>
+				<h3 class="mt-2.5 mr-4 text-xl leading-[1.3] font-semibold tracking-[-0.01em]">{p.titulo}</h3>
+				<p class="mr-4 text-muted">{p.texto}</p>
+			</li>
+		))
+	}
+</ol>

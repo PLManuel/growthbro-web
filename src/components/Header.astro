@@ -1,0 +1,62 @@
+---
+import Icono from "../../brand/icono.svg";
+import { app, enlaceWhatsApp } from "../config";
+
+interface Props {
+	empresas: boolean;
+}
+
+const { empresas } = Astro.props;
+const links = [
+	{ text: "Cómo funciona", href: "/#como" },
+	{ text: "Rutas", href: "/#rutas" },
+	{ text: "Empresas", href: "/empresas" },
+];
+const small = "btn min-h-11 px-4 py-2 md:px-4.5 whitespace-nowrap";
+---
+
+<header class="relative border-b border-line">
+	<div class="wrap flex items-center justify-between gap-3 py-3 text-[0.9375rem]">
+		<a href="/" data-src aria-label="Growthbro, inicio" class="flex min-h-11 items-center gap-2 text-[1.1875rem] font-bold tracking-[-0.03em] text-navy">
+			<Icono width="33" height="28" aria-hidden="true" />
+			<span class:list={[empresas ? "max-sm:hidden" : "max-md:hidden"]}>Growthbro</span>
+		</a>
+		<nav aria-label="Principal" class="flex items-center gap-3 md:gap-6">
+			{
+				empresas ? (
+					<>
+						<a href="/" data-src class="py-2.5 hover:underline max-md:hidden">Para universitarios</a>
+						<a href={enlaceWhatsApp} class={small}>Cuéntanos tu problema</a>
+					</>
+				) : (
+					<>
+						{links.map((l) => <a href={l.href} data-src class="py-2.5 hover:underline max-md:hidden">{l.text}</a>)}
+						<a href={app.sesion} data-src class="py-2.5 whitespace-nowrap hover:underline max-[22.4rem]:hidden">Iniciar sesión</a>
+						<a href={app.registro} data-src class={small}>Empieza gratis</a>
+						<details id="menu" class="md:hidden">
+							<summary aria-label="Menú" class="-mx-2.5 grid size-11 cursor-pointer list-none place-items-center">
+								<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7H19M3 15H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+							</summary>
+							<div class="absolute inset-x-0 top-full z-10 flex flex-col border-y border-line bg-white px-5 py-2 text-base">
+								{links.map((l) => <a href={l.href} data-src class="py-3">{l.text}</a>)}
+								<a href={app.sesion} data-src class="py-3 min-[22.4rem]:hidden">Iniciar sesión</a>
+							</div>
+						</details>
+					</>
+				)
+			}
+		</nav>
+	</div>
+</header>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>("#menu");
+	menu?.addEventListener("click", (e) => {
+		if ((e.target as Element).closest("a")) menu.open = false;
+	});
+	menu?.addEventListener("keydown", (e) => {
+		if (e.key !== "Escape" || !menu.open) return;
+		menu.open = false;
+		menu.querySelector("summary")?.focus();
+	});
+</script>

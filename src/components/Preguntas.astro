@@ -1,0 +1,26 @@
+---
+interface Props {
+	preguntas: { q: string; a: string }[];
+}
+
+const { preguntas } = Astro.props;
+---
+
+<section id="preguntas" class="bg-cream">
+	<div class="wrap section-y grid gap-x-20 gap-y-7 md:grid-cols-[1fr_2fr]">
+		<h2 class="text-title">Preguntas frecuentes</h2>
+		<div class="border-b border-line">
+			{
+				preguntas.map((p) => (
+					<details class="group border-t border-line">
+						<summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4.5 text-lg font-semibold">
+							{p.q}
+							<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" class="shrink-0 group-open:rotate-45"><path d="M9 2V16M2 9H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+						</summary>
+						<p class="pr-9 pb-5.5 text-muted">{p.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>

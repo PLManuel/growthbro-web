@@ -1,0 +1,21 @@
+---
+import Firma from "../../brand/firma.svg";
+
+interface Props {
+	titulo: string;
+	texto: string;
+}
+
+const { titulo, texto } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-navy text-white">
+	<Firma aria-hidden="true" class="absolute top-[8%] right-[-14%] h-[112%] w-auto [&_path]:fill-navy-soft" />
+	<div class="wrap relative flex flex-col items-start gap-5 py-[clamp(4.5rem,10vw,8.75rem)]">
+		<h2 class="max-w-[14em] text-closing tracking-[-0.03em]">{titulo}</h2>
+		<p class="text-[1.1875rem] text-on-navy">{texto}</p>
+		<div class="mt-2 flex flex-wrap items-center gap-x-6.5 gap-y-3">
+			<slot />
+		</div>
+	</div>
+</section>

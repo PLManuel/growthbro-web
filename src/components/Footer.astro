@@ -1,0 +1,18 @@
+---
+import { app, correo } from "../config";
+
+const links = [
+	{ text: "Empresas", href: "/empresas" },
+	{ text: "Cursos", href: app.cursos },
+	{ text: "Privacidad", href: app.privacidad },
+	{ text: "Condiciones", href: app.condiciones },
+];
+---
+
+<footer class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-6 text-[0.9375rem] text-muted">
+	<span>Growthbro · Lima, Perú</span>
+	<div class="flex flex-wrap items-center gap-x-5.5">
+		{links.map((l) => <a href={l.href} data-src class="py-2.5 text-ink underline underline-offset-3">{l.text}</a>)}
+		<a href={`mailto:${correo}`} class="py-2.5 text-ink underline underline-offset-3">{correo}</a>
+	</div>
+</footer>
