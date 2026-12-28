@@ -67,7 +67,7 @@
 }
 
 @utility wrap {
-	@apply mx-auto w-full max-w-[75rem] px-5;
+	@apply mx-auto w-full max-w-300 px-5;
 }
 
 @utility section-y {
