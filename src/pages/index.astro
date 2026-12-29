@@ -23,14 +23,15 @@ const barras = [
 ];
 const semana = [
 	{ cuando: "Sábado", titulo: "Conoces el reto", texto: "Te presentamos el problema en vivo y haces tus preguntas.", vivo: true },
-	{ cuando: "Domingo a jueves", titulo: "Buscas la causa y armas tu propuesta", texto: "Avanzas con tu equipo, una guía paso a paso y cursos gratis." },
-	{ cuando: "Viernes, 6\u00a0p.\u00a0m.", titulo: "Entregas", texto: "Subes tu propuesta en cinco láminas." },
-	{ cuando: "Sábado", titulo: "Defiendes en vivo", texto: "Presentas en diez minutos y luego respondes preguntas.", vivo: true },
+	{ cuando: "Domingo a martes", titulo: "Buscas la causa", texto: "Avanzas con tu equipo, una guía paso a paso y cursos gratis." },
+	{ cuando: "Miércoles", titulo: "Subes tu avance", texto: "Tu diagnóstico inicial, en pocas líneas. Es obligatorio. Después armas tu propuesta." },
+	{ cuando: "Viernes, 6\u00a0p.\u00a0m.", titulo: "Entregas", texto: "Subes cinco láminas y un video de 30 segundos con tu equipo y su conclusión." },
+	{ cuando: "Sábado", titulo: "Defiendes en vivo", texto: "Tu equipo presenta en 3 minutos y cada integrante responde preguntas en los otros 5.", vivo: true },
 ];
 const logros = [
 	{ t: "Sello Validado", p: "Tu equipo entregó a tiempo y su propuesta pasó nuestra revisión." },
 	{ t: "Sello Defendido", p: "Tu equipo presentó en vivo, respondió preguntas y aprobó." },
-	{ t: "Carta firmada por la empresa", p: "Solo en casos reales. La empresa puede elegir a 1 o 2 equipos para seguir 2 semanas y firmar una carta sobre su trabajo." },
+	{ t: "Carta firmada por la empresa", p: "Solo en casos reales. La empresa puede elegir a 1 o 2 equipos para ejecutar un piloto de 2 semanas y medir su propuesta. Después puede firmarles una carta sobre su trabajo." },
 ];
 const rutas = [
 	{ n: "Operaciones", q: "Por qué un pedido demora o se pierde material", a: "Ingeniería Industrial y otras ingenierías" },
@@ -54,10 +55,10 @@ const equipo = [
 	{ foto: jorge, encuadre: [100, 0, 0], n: "Jorge Luis Valderrama Soto", r: "Mentoría y Ecosistema", li: "https://www.linkedin.com/in/jorge-luis-valderrama-soto/" },
 ];
 const preguntas = [
-	{ q: "¿Quién puede participar?", a: "Universitarios de cualquier carrera y ciclo, y también egresados." },
+	{ q: "¿Quién puede participar?", a: "Universitarios de cualquier carrera y ciclo, y también egresados. Debes ser mayor de 18 años." },
 	{ q: "¿Cuánto cuesta?", a: "Nada. Los retos, los cursos y el portafolio son gratis para universitarios." },
 	{ q: "¿Necesito experiencia?", a: "No. Tienes una guía con ejemplos resueltos y cursos para lo que te falte." },
-	{ q: "¿Y si no tengo equipo?", a: "Los equipos son de 2 a 4 personas. Puedes invitar a tus amigos o unirte con otros inscritos. Si no encuentras, te ayudamos." },
+	{ q: "¿Y si no tengo equipo?", a: "Los equipos son de 3 personas. Si vienen los 3, tienen cupo asegurado. Si vienes solo o con alguien más, entras según disponibilidad." },
 	{ q: "¿Cuánto tiempo me toma?", a: "La guía está pensada para unas 9 horas, repartidas de sábado a sábado. Puede variar según tu experiencia y cómo se organice tu equipo. Las sesiones en vivo van aparte." },
 	{ q: "¿Y si no apruebo la defensa?", a: "Te llevas los comentarios del comité y puedes intentarlo en otro reto." },
 	{ q: "¿Los problemas son reales?", a: "Los retos marcados como «Caso real» vienen de empresas peruanas. También hay casos de práctica con empresas ficticias, y siempre lo indicamos." },
@@ -111,7 +112,7 @@ const preguntas = [
 			<h2 class="text-title">Un reto, de sábado a sábado.</h2>
 			<p class="text-lg text-muted">Nos conectamos los sábados a las 10&nbsp;a.&nbsp;m., hora de Lima.</p>
 		</div>
-		<Pasos pasos={semana} class="md:grid-cols-[1fr_1.7fr_1fr_1fr]" />
+		<Pasos pasos={semana} class="md:grid-cols-5" />
 		<div class="border-t border-line pt-6">
 			<p class="text-muted">Los cursos gratis que te sugerimos:</p>
 			<ul class="mt-5 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -128,7 +129,7 @@ const preguntas = [
 		</div>
 	</section>
 
-	<Laminas titulo="Esto es lo que entregas el viernes." texto="Cinco láminas, con la conclusión primero. Pásalas y mira qué diría el comité." />
+	<Laminas titulo="Esto es lo que entregas el viernes." texto="Cinco láminas, con la conclusión primero, además del video. Pásalas y mira qué diría el comité." />
 
 	<Casos />
 
@@ -136,8 +137,8 @@ const preguntas = [
 		<div class="wrap section-y grid items-center gap-x-18 gap-y-10 md:grid-cols-[1fr_1.5fr]">
 			<div class="flex flex-col gap-4">
 				<p class="text-[0.9375rem] font-semibold text-[#b9c8ff]">En vivo, por videollamada</p>
-				<h2 class="text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.06]">Diez minutos para defender tu idea.</h2>
-				<p class="text-lg text-on-navy">Tu equipo presenta, el comité de Growthbro pregunta y te vas con comentarios para mejorar.</p>
+				<h2 class="text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.06]">Ocho minutos para defender tu idea.</h2>
+				<p class="text-lg text-on-navy">Tu equipo presenta en 3 minutos y cada integrante responde preguntas en los otros 5. Pregunta el comité de Growthbro y, en los casos reales, también la empresa. Te vas con comentarios para mejorar.</p>
 			</div>
 			<figure class="flex flex-col gap-3">
 				<div role="img" aria-label="Ilustración de una videollamada: un equipo comparte su lámina y el comité de Growthbro pregunta" class="grid gap-2.5 rounded-[14px] bg-navy-soft p-2.5 sm:grid-cols-[2.4fr_1fr]">
