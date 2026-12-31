@@ -4,7 +4,7 @@ const whatsapp = (mensaje: string) => `https://wa.me/51944023774?text=${encodeUR
 
 // Mientras no exista la app nueva, los estudiantes también empiezan por WhatsApp.
 // shortcut: fechas fijas del primer reto, aquí y en la portada; cambiarlas al cerrar la inscripción.
-const inscripcion = `quiero participar en el reto de JMK del 16 al 23 de enero.
+const inscripcion = `quiero participar en el reto del 16 al 23 de enero.
 Nombre:
 Universidad, carrera y ciclo:
 Área que me interesa (Operaciones, Data y BI, Finanzas o Comercial):
