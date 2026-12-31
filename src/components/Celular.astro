@@ -1,0 +1,71 @@
+---
+import Sello from "./Sello.astro";
+
+const dias = ["S", "D", "L", "M", "M", "J", "V", "S"];
+const barras = [
+	{ n: "Pedido", min: 2 },
+	{ n: "Cocina", min: 6 },
+	{ n: "Armado", min: 9 },
+	{ n: "Entrega", min: 3 },
+];
+---
+
+<figure class="flex w-full flex-col items-center gap-11">
+	<div data-al-ver role="img" aria-label="Ejemplo de la app: el equipo termina la semana, muestra su lámina, responde al comité y gana el sello Defendido" class="relative w-full max-w-80">
+		<div class="rounded-[44px] bg-[#16384d] p-2.25 outline-[1.5px] -outline-offset-1 outline-[#3b5b6f]">
+			<div class="overflow-hidden rounded-[36px] bg-cream pb-24 text-[0.8125rem] leading-[1.4] text-ink">
+				<p class="flex justify-between px-6 pt-3 pb-1.5 font-semibold"><span>10:07</span><span>Sábado</span></p>
+				<div class="px-4.5 pt-2 pb-3.5">
+					<p class="text-muted">Reto de práctica</p>
+					<p class="mt-0.5 font-serif text-[1.3125rem] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">Pedidos que demoran en hora punta</p>
+				</div>
+				<ol class="grid grid-cols-8 gap-1 px-4.5 pb-4 text-center text-muted">
+					{
+						dias.map((d, i) => (
+							<li class="last:font-bold last:text-ink">
+								<span class="mb-1 block h-1.25 bg-line"><span class="load-grow block h-full bg-navy" style={`animation-duration:.28s;animation-delay:${300 + i * 240}ms`} /></span>
+								{d}
+							</li>
+						))
+					}
+				</ol>
+				<div class="mx-3 rounded-md border border-line bg-white p-3.5">
+					<p class="text-muted">Lámina 1 de 5</p>
+					<p class="mt-1 mb-3 font-serif text-[1.0625rem] leading-[1.18] font-semibold tracking-[-0.015em] text-balance">El pedido no demora en cocina. Demora al armarlo.</p>
+					<ul class="flex flex-col gap-1.5">
+						{
+							barras.map((b, i) => (
+								<li class="grid grid-cols-[50px_1fr_42px] items-center gap-2">
+									<span>{b.n}</span>
+									<span class:list={["load-grow h-3.5", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%;animation-delay:${2300 + i * 100}ms`} />
+									<span class="text-right font-semibold">{b.min} min</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div class="mx-3 mt-3 flex flex-col gap-2">
+					<p class="appear mr-[14%] rounded-[14px] rounded-bl-[3px] bg-navy px-3 py-2 text-white" style="animation-delay:3.1s"><span class="block text-on-navy">Comité</span>¿Fueron días normales?</p>
+					<p class="appear ml-[14%] rounded-[14px] rounded-br-[3px] bg-mist px-3 py-2" style="animation-delay:3.9s"><span class="block text-muted">Tu equipo</span>Sí. Medimos 30 pedidos, un viernes y un sábado.</p>
+				</div>
+			</div>
+		</div>
+		<div class="load-stamp absolute -right-3 -bottom-8" style="animation-delay:4.8s"><Sello /></div>
+	</div>
+	<figcaption class="text-sm text-on-navy">Vista de ejemplo, con datos inventados.</figcaption>
+</figure>
+
+<script>
+	// Las animaciones marcadas esperan a que su pieza entre en pantalla. Sin JavaScript corren al cargar.
+	const alVer = new IntersectionObserver((entradas) => {
+		for (const { isIntersecting, target } of entradas) {
+			if (!isIntersecting) continue;
+			target.removeAttribute("data-espera");
+			alVer.unobserve(target);
+		}
+	}, { threshold: 0.3 });
+	for (const pieza of document.querySelectorAll("[data-al-ver]")) {
+		pieza.setAttribute("data-espera", "");
+		alVer.observe(pieza);
+	}
+</script>

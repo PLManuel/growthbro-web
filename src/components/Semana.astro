@@ -1,0 +1,143 @@
+---
+import Firma from "../../brand/firma.svg";
+
+const semana = [
+	{ cuando: "Sábado", titulo: "Conoces el reto", texto: "Te presentamos el problema en vivo y haces tus preguntas.", vivo: true },
+	{ cuando: "Domingo a martes", titulo: "Buscas la causa", texto: "Avanzas con tu equipo, una guía paso a paso y cursos gratis." },
+	{ cuando: "Miércoles", titulo: "Subes tu avance", texto: "Tu diagnóstico inicial, en pocas líneas. Es obligatorio. Después armas tu propuesta." },
+	{ cuando: "Viernes, 6\u00a0p.\u00a0m.", titulo: "Entregas", texto: "Subes cinco láminas y un video de 30 segundos con tu equipo y su conclusión." },
+	{ cuando: "Sábado", titulo: "Defiendes en vivo", texto: "Tu equipo presenta en 3 minutos y cada integrante responde preguntas en los otros 5.", vivo: true },
+];
+const personas = [
+	[{ x: 307, y: 82, s: 0.46, c: "#b9c8ff" }, { x: 307, y: 152, s: 0.46, c: "#a9becb" }],
+	[{ x: 120, y: 150, s: 1.15, c: "#7f9bad" }, { x: 196, y: 150, s: 1.15, c: "#a9becb" }, { x: 158, y: 164, s: 1.3, c: "#dfe7ec" }],
+];
+const boton = "grid size-12 cursor-pointer place-items-center rounded-full bg-navy text-white transition-colors hover:bg-navy-soft aria-disabled:cursor-default aria-disabled:bg-mist aria-disabled:text-muted";
+---
+
+<div data-semana class="flex flex-col gap-8">
+	<div class="flex flex-wrap items-end justify-between gap-5">
+		<div class="flex flex-col gap-3">
+			<h2 class="text-title">Un reto, de sábado a sábado.</h2>
+			<p class="text-lg text-muted">Nos conectamos los sábados a las 10&nbsp;a.&nbsp;m., hora de Lima.</p>
+		</div>
+		<div data-controles hidden class="flex gap-2.5">
+			<button type="button" data-mover="-1" aria-label="Anterior" aria-disabled="true" class={boton}>
+				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+			<button type="button" data-mover="1" aria-label="Siguiente" aria-disabled="false" class={boton}>
+				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+			</button>
+		</div>
+	</div>
+	<div role="region" aria-label="La semana del reto" tabindex="0" data-pista class="snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] motion-safe:scroll-smooth">
+		<ol class="flex gap-4">
+			{
+				semana.map((p, i) => (
+					<li class:list={["flex w-[86%] max-w-100 shrink-0 snap-start flex-col overflow-hidden rounded-[14px]", p.vivo ? "bg-navy text-white" : "bg-mist"]}>
+						<svg viewBox="0 0 400 200" aria-hidden="true" class:list={["w-full", p.vivo ? "bg-navy-soft" : "bg-line"]} stroke-linecap="round" stroke-linejoin="round">
+							{i === 0 && (
+								<>
+									<rect x="60" y="34" width="190" height="132" rx="8" fill="#fff" />
+									<path d="M82 66H206M82 88H228M82 110H170" class="stroke-steel" stroke-width="9" />
+									<path d="M264 34h86v62h-86zM264 104h86v62h-86z" fill="#1b3d54" />
+								</>
+							)}
+							{i === 1 && (
+								<>
+									<path d="M60 166H300" class="stroke-navy" stroke-width="3" />
+									<path class="fill-steel" d="M74 116h36v50H74zM126 88h36v78h-36zM230 104h36v62h-36z" />
+									<path class="fill-navy" d="M178 46h36v120h-36z" />
+									<circle cx="222" cy="78" r="46" fill="#fff" fill-opacity=".45" class="stroke-navy" stroke-width="8" />
+									<path d="m256 112 46 44" class="stroke-navy" stroke-width="14" />
+								</>
+							)}
+							{i === 2 && (
+								<>
+									<path class="fill-steel" d="M142 40h150v140H142z" />
+									<path fill="#fff" d="M126 28h150v140H126z" />
+									<path d="M150 62h100M150 86h76M150 110h88" class="stroke-steel" stroke-width="8" />
+									<circle cx="272" cy="150" r="30" class="fill-navy" />
+									<path d="M272 164v-27m-11 10 11-11 11 11" fill="none" stroke="#fff" stroke-width="5" />
+								</>
+							)}
+							{i === 3 && (
+								<>
+									{[4, 3, 2, 1, 0].map((j) => <rect x={36 + j * 15} y={74 - j * 11} width="160" height="96" rx="5" class:list={["stroke-steel", j ? "fill-white" : "fill-navy"]} stroke-width="2" />)}
+									<path d="M56 100h92M56 118h60" stroke="#fff" stroke-width="7" />
+									<rect x="294" y="68" width="62" height="102" rx="10" class="fill-navy" />
+									<path d="m316 104 24 15-24 15z" fill="#fff" />
+								</>
+							)}
+							{i === 4 && (
+								<>
+									<circle cx="314" cy="92" r="54" class="fill-brand" />
+									<circle cx="314" cy="92" r="47" fill="none" stroke="#fff" stroke-width="1.5" />
+									<Firma x="283" y="70" width="62" height="44" class="[&_path]:fill-white" />
+								</>
+							)}
+							{(i === 0 ? personas[0] : i === 4 ? personas[1] : []).map((g) => (
+								<g fill={g.c} transform={`translate(${g.x} ${g.y}) scale(${g.s})`}><circle cy="-34" r="17" /><path d="M-32 30c0-26 13-40 32-40s32 14 32 40z" /></g>
+							))}
+						</svg>
+						<div class="px-6.5 pt-6 pb-7.5">
+							<p class:list={["text-sm font-semibold", p.vivo ? "text-on-navy" : "text-muted"]}>{p.cuando}</p>
+							<h3 class="mt-1.5 mb-2.5 font-serif text-[1.75rem] leading-[1.12] font-semibold tracking-[-0.02em]">{p.titulo}</h3>
+							<p class={p.vivo ? "text-on-navy" : "text-muted"}>{p.texto}</p>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	<div data-controles hidden class="-mt-4 flex justify-center">
+		{
+			semana.map((p, i) => (
+				<button type="button" data-ir={i} aria-label={`Tarjeta ${i + 1}: ${p.titulo}`} aria-current={i === 0 ? "true" : "false"} class="group grid size-11 cursor-pointer place-items-center">
+					<span class="h-2.5 w-2.5 rounded-full bg-[#7b8794] transition-[width] group-aria-[current=true]:w-7.5 group-aria-[current=true]:bg-navy motion-reduce:transition-none" />
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const raiz = document.querySelector<HTMLElement>("[data-semana]")!;
+	const pista = raiz.querySelector<HTMLElement>("[data-pista]")!;
+	const tarjetas = pista.querySelectorAll<HTMLElement>("li");
+	const flechas = raiz.querySelectorAll<HTMLElement>("[data-mover]");
+	const puntos = raiz.querySelectorAll<HTMLElement>("[data-ir]");
+	const ultima = tarjetas.length - 1;
+	let actual = 0;
+
+	const ancho = () => tarjetas[1].offsetLeft - tarjetas[0].offsetLeft;
+	const fin = () => pista.scrollWidth - pista.clientWidth;
+	// En pantallas anchas se ven varias tarjetas: el final del recorrido cuenta como la última.
+	const enX = (x: number) => (x >= fin() - 2 ? ultima : Math.round(x / ancho()));
+	const marcar = (n: number) => {
+		actual = n;
+		puntos.forEach((p, i) => p.setAttribute("aria-current", String(i === n)));
+		for (const f of flechas) f.setAttribute("aria-disabled", String(n === (f.dataset.mover === "1" ? ultima : 0)));
+	};
+	const ir = (n: number) => {
+		const x = Math.max(0, Math.min(ultima, n)) * ancho();
+		marcar(enX(x));
+		pista.scrollTo({ left: x });
+	};
+	const mover = (d: number) => ir(d < 0 && actual === ultima ? Math.ceil(fin() / ancho() - 0.01) - 1 : actual + d);
+
+	for (const c of raiz.querySelectorAll<HTMLElement>("[data-controles]")) c.hidden = false;
+	for (const f of flechas) f.addEventListener("click", () => mover(Number(f.dataset.mover)));
+	for (const p of puntos) p.addEventListener("click", () => ir(Number(p.dataset.ir)));
+	pista.addEventListener("keydown", (e) => {
+		const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+		if (!d) return;
+		e.preventDefault();
+		mover(d);
+	});
+	let espera: number;
+	pista.addEventListener("scroll", () => {
+		clearTimeout(espera);
+		espera = window.setTimeout(() => marcar(enX(pista.scrollLeft)), 150);
+	});
+</script>

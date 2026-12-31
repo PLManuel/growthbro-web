@@ -31,14 +31,63 @@ const pasos = [
 		],
 	},
 ];
+
+// Montos inventados, de cada S/ 100. Al cerrar: 45 + 30 + 18 + 7 = 100.
+const costos = [
+	{ k: "ganancia", n: "Ganancia", c: "bg-white" },
+	{ k: "imprevistos", n: "Imprevistos", c: "bg-coral" },
+	{ k: "obra", n: "Mano de obra", c: "bg-on-navy" },
+	{ k: "materiales", n: "Materiales", c: "bg-steel" },
+];
+const columnas = [
+	{ id: "cotizar", montos: [25, 0, 30, 45] },
+	{ id: "cerrar", montos: [7, 18, 30, 45] },
+];
+const lecturas = [
+	"Esperaba ganar S/\u00a025 y ganó S/\u00a07. ¿Qué pasó con el resto?",
+	"Ahí está: S/\u00a018 se fueron en trabajos que nadie previó.",
+	"Con la revisión previa, la meta es bajar los imprevistos de S/\u00a018 a S/\u00a06.",
+];
 ---
 
-<section id="prueba" class="bg-brand-soft">
-	<div class="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-[1fr_1.7fr]">
-		<div class="flex flex-col gap-3.5">
+<section id="prueba" data-obra="0" class="group/prueba bg-brand-soft">
+	<div class="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-2">
+		<div class="flex flex-col gap-3.5 max-md:contents">
 			<h2 class="text-title">Así se siente un reto.</h2>
-			<p class="text-lg text-muted">Tres decisiones sobre un problema de empresa. No necesitas cuenta.</p>
-			<p class="text-sm text-muted">Caso de ejemplo</p>
+			<p class="text-lg text-muted max-md:-mt-4">Tres decisiones sobre un problema de empresa. No necesitas cuenta.</p>
+			<div class="mt-3 rounded-[14px] bg-navy p-[clamp(1.25rem,3vw,2rem)] text-white max-md:order-1">
+				<p class="font-semibold">De cada S/&nbsp;100 que cobra la empresa</p>
+				<div aria-hidden="true" class="mt-4.5 grid grid-cols-2 gap-4.5">
+					{
+						columnas.map((col) => (
+							<div>
+								<p class="mb-2 text-sm text-on-navy">
+									{col.id === "cotizar" ? "Al cotizar" : <><span class="group-data-[obra=2]/prueba:hidden">Al cerrar</span><span class="hidden group-data-[obra=2]/prueba:inline">Tu meta</span></>}
+								</p>
+								<div class="flex h-68 flex-col overflow-hidden rounded-md">
+									{costos.map((c, i) => (
+										<p
+											data-monto={`${col.id}-${c.k}`}
+											style={`height:${col.montos[i]}%`}
+											class:list={[
+												"flex shrink-0 items-center justify-between overflow-hidden px-2.5 text-[0.8125rem] leading-[1.15] font-semibold text-ink transition-[height,background-color] duration-700 motion-reduce:transition-none",
+												c.c,
+												i > 0 && "group-data-[obra=0]/prueba:bg-on-navy group-data-[obra=0]/prueba:text-transparent",
+											]}
+										>
+											<span>{c.n}</span><span data-valor>{col.montos[i]}</span>
+										</p>
+									))}
+								</div>
+							</div>
+						))
+					}
+				</div>
+				<div aria-live="polite" class="mt-4.5 min-h-20">
+					{lecturas.map((l, i) => <p data-lectura={i} hidden={i > 0}>{l}</p>)}
+				</div>
+				<p class="text-sm text-on-navy">Caso de ejemplo, con montos inventados.</p>
+			</div>
 		</div>
 		<div>
 			{
@@ -109,6 +158,19 @@ const pasos = [
 <script>
 	const pasos = document.querySelectorAll<HTMLElement>("[data-paso]");
 
+	const prueba = document.querySelector<HTMLElement>("#prueba")!;
+
+	// 0: solo la ganancia. 1: aparece el costo que nadie previó. 2: la meta con la propuesta.
+	const dibujar = (etapa: number) => {
+		prueba.dataset.obra = String(etapa);
+		for (const [k, v] of Object.entries(etapa === 2 ? { ganancia: 19, imprevistos: 6 } : { ganancia: 7, imprevistos: 18 })) {
+			const barra = prueba.querySelector<HTMLElement>(`[data-monto="cerrar-${k}"]`)!;
+			barra.style.height = `${v}%`;
+			barra.querySelector("[data-valor]")!.textContent = String(v);
+		}
+		for (const l of prueba.querySelectorAll<HTMLElement>("[data-lectura]")) l.hidden = l.dataset.lectura !== String(etapa);
+	};
+
 	const elegir = (paso: HTMLElement, opcion?: string) => {
 		for (const b of paso.querySelectorAll<HTMLElement>("[data-opcion]")) b.setAttribute("aria-pressed", String(b.dataset.opcion === opcion));
 		for (const r of paso.querySelectorAll<HTMLElement>("[data-respuesta]")) r.hidden = r.dataset.respuesta !== opcion;
@@ -123,8 +185,10 @@ const pasos = [
 				if (paso.dataset.lista === undefined) window.umami?.track("prueba_respondida", { paso: paso.dataset.paso!, opcion });
 				paso.dataset.lista = "";
 				elegir(paso, opcion);
+				dibujar(Math.min(Number(paso.dataset.paso), 2));
 				return;
 			}
+			if (ir === "1") dibujar(0);
 			for (const p of pasos) {
 				p.hidden = p.dataset.paso !== ir;
 				if (ir !== "1") continue;

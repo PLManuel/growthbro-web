@@ -1,0 +1,133 @@
+---
+// Datos de los gráficos: inventados y rotulados como ejemplo.
+const rutas = [
+	{
+		id: "operaciones", n: "Operaciones", q: "Por qué un pedido demora o se pierde material", a: "Ingeniería Industrial y otras ingenierías",
+		caso: "Cadena de restaurantes: los pedidos demoran más en hora punta", cursos: "Excel y Power BI · Primer empleo",
+		hallazgo: "El pedido se traba al armarlo.", unidad: "\u00a0min",
+		barras: [{ n: "Pedido", v: 2 }, { n: "Cocina", v: 6 }, { n: "Armado", v: 9, foco: true }, { n: "Entrega", v: 3 }],
+	},
+	{
+		id: "data", n: "Data y BI", q: "Qué dicen los datos sobre dónde se pierde dinero", a: "Sistemas, Software y Datos",
+		caso: "Proyectos de iluminación: dejan menos de lo que se cotizó", cursos: "Excel y Power BI · Datos y SQL",
+		hallazgo: "De diez proyectos, tres pierden dinero.",
+		proyectos: [14, 18, -9, 12, 20, -16, 15, 10, -6, 17],
+	},
+	{
+		id: "finanzas", n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad",
+		caso: "Caso de práctica: clientes que pagan tarde", cursos: "Excel y Power BI · Formación digital",
+		hallazgo: "Las ventas suben. La caja baja.",
+	},
+	{
+		id: "comercial", n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones",
+		caso: "Caso de práctica: consultas que no terminan en venta", cursos: "IA aplicada · Excel y Power BI",
+		hallazgo: "La mayoría se va antes de recibir un precio.", unidad: "",
+		barras: [{ n: "Preguntan", v: 100 }, { n: "Reciben un precio", v: 30, foco: true }, { n: "Piden cambios", v: 20 }, { n: "Compran", v: 10 }],
+	},
+];
+const texto = "fill-ink text-[13px] font-semibold";
+---
+
+<section id="rutas" class="bg-navy text-white">
+	<div class="wrap section-y flex flex-col gap-9">
+		<div class="flex flex-col gap-3">
+			<h2 class="text-title">Hay un problema para lo que estudias.</h2>
+			<p class="text-lg text-on-navy">Cuéntanos qué estudias y te sugerimos una ruta. Tú decides cuál seguir.</p>
+		</div>
+		<div data-al-ver>
+			<div role="tablist" aria-label="Rutas" class="grid grid-cols-2 gap-1 max-sm:mb-2 sm:grid-cols-4">
+				{
+					rutas.map((r, i) => (
+						<button
+							type="button"
+							role="tab"
+							id={`ruta-${r.id}`}
+							aria-controls={`panel-${r.id}`}
+							aria-selected={i === 0 ? "true" : "false"}
+							tabindex={i === 0 ? 0 : -1}
+							class="min-h-14 cursor-pointer rounded-lg bg-navy-soft px-3 py-2 font-semibold text-on-navy transition-colors hover:text-white aria-selected:bg-white aria-selected:text-ink sm:rounded-b-none"
+						>
+							{r.n}
+						</button>
+					))
+				}
+			</div>
+			{
+				rutas.map((r, i) => (
+					<div role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`ruta-${r.id}`} tabindex="0" hidden={i > 0} class="overflow-hidden rounded-[14px] bg-white text-ink sm:rounded-t-none">
+						<div class="grid md:min-h-110 md:grid-cols-2">
+							<div class="p-[clamp(1.375rem,3.6vw,2.75rem)]">
+								<h3 class="font-serif text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.14] font-semibold tracking-[-0.02em] text-balance">{r.q}</h3>
+								<dl class="mt-6.5">
+									{[["Un caso de esta ruta", r.caso], ["Cursos que te ayudan", r.cursos], ["Va con", r.a]].map(([t, d]) => (
+										<div class="border-t border-line py-3">
+											<dt class="text-sm text-muted">{t}</dt>
+											<dd class="font-medium">{d}</dd>
+										</div>
+									))}
+								</dl>
+							</div>
+							<div class="flex flex-col gap-6 bg-mist p-[clamp(1.375rem,3.6vw,2.75rem)]">
+								<p class="text-lg font-semibold">{r.hallazgo}</p>
+								{r.barras ? (
+									<ul class="flex flex-col gap-3.5 text-[0.9375rem] font-semibold">
+										{r.barras.map((b, j) => (
+											<li>
+												<span>{b.n}</span>
+												<span class="mt-1 flex items-center gap-2.5">
+													<span class:list={["load-grow h-6", b.foco ? "bg-navy" : "bg-steel"]} style={`width:${(b.v / Math.max(...r.barras.map((x) => x.v))) * 80}%;animation-delay:${j * 120}ms`} />
+													{b.v}{r.unidad}
+												</span>
+											</li>
+										))}
+									</ul>
+								) : r.proyectos ? (
+									<svg viewBox="0 0 360 244" aria-hidden="true" class="w-full">
+										{r.proyectos.map((v, j) => (
+											<rect class:list={["load-rise", v < 0 ? "origin-top fill-navy" : "origin-bottom fill-steel"]} style={`animation-delay:${j * 60}ms`} x={j * 36} y={v < 0 ? 142 : 138 - v * 6} width="26" height={Math.abs(v) * 6} />
+										))}
+										<path d="M0 140H350" class="stroke-navy" stroke-width="2" />
+										<text x="0" y="14" class={texto}>Ganan</text>
+										<text x="0" y="236" class={texto}>Pierden</text>
+									</svg>
+								) : (
+									<svg viewBox="0 0 360 244" aria-hidden="true" class="w-full" fill="none" stroke-width="5" stroke-linejoin="round">
+										<path pathLength="1" class="load-trace stroke-steel" d="M4 150 80 128 150 112 220 74 300 40" />
+										<path pathLength="1" class="load-trace stroke-navy" d="M4 130 80 138 150 160 220 178 300 212" />
+										<text x="236" y="26" class={texto}>Ventas</text>
+										<text x="310" y="217" class={texto}>Caja</text>
+									</svg>
+								)}
+								<p class="mt-auto text-sm text-muted">Datos de ejemplo.</p>
+							</div>
+						</div>
+					</div>
+				))
+			}
+		</div>
+		<p class="font-medium">¿Estudias otra carrera? También puedes participar.</p>
+	</div>
+</section>
+
+<script>
+	const tabs = [...document.querySelectorAll<HTMLElement>("#rutas [role=tab]")];
+
+	const elegir = (n: number) => {
+		tabs.forEach((t, i) => {
+			t.setAttribute("aria-selected", String(i === n));
+			t.tabIndex = i === n ? 0 : -1;
+			document.getElementById(t.getAttribute("aria-controls")!)!.hidden = i !== n;
+		});
+	};
+	tabs.forEach((t, i) => {
+		t.addEventListener("click", () => elegir(i));
+		t.addEventListener("keydown", (e) => {
+			const paso = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+			if (!paso) return;
+			e.preventDefault();
+			const n = (i + paso + tabs.length) % tabs.length;
+			elegir(n);
+			tabs[n].focus();
+		});
+	});
+</script>

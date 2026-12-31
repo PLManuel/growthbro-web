@@ -17,6 +17,8 @@
 	--color-line: #d5dae1;
 	--color-cream: #f7f8fa;
 	--color-mist: #e3e9f0;
+	--color-steel: #8fa6b5;
+	--color-coral: #ffb4a6;
 	--color-ok: #0f7b5f;
 	--color-ok-soft: #e7f6ef;
 
@@ -112,6 +114,18 @@
 	}
 }
 
+@keyframes rise {
+	from {
+		scale: 1 0;
+	}
+}
+
+@keyframes trace {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+
 @keyframes stamp {
 	from {
 		opacity: 0;
@@ -183,6 +197,28 @@
 	@media (prefers-reduced-motion: no-preference) {
 		animation: grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 	}
+}
+
+/* En SVG: columnas que crecen desde su base y líneas que se dibujan (con pathLength="1"). */
+@utility load-rise {
+	transform-box: fill-box;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	}
+}
+
+@utility load-trace {
+	stroke-dasharray: 1;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: trace 1.2s ease-out both;
+	}
+}
+
+/* Fuera de capas, para ganarle a `animation` de las utilidades. La pone y quita Celular.astro. */
+[data-espera] * {
+	animation-play-state: paused;
 }
 
 @utility load-stamp {

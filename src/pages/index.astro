@@ -5,39 +5,21 @@ import gianfranco from "../assets/equipo/gianfranco.jpg";
 import jorge from "../assets/equipo/jorge.jpg";
 import miguel from "../assets/equipo/miguel.jpg";
 import valentino from "../assets/equipo/valentino.jpg";
+import Celular from "../components/Celular.astro";
 import Casos from "../components/Casos.astro";
 import Cierre from "../components/Cierre.astro";
 import Laminas from "../components/Laminas.astro";
-import Pasos from "../components/Pasos.astro";
 import Preguntas from "../components/Preguntas.astro";
 import Prueba from "../components/Prueba.astro";
-import Sello from "../components/Sello.astro";
+import Rutas from "../components/Rutas.astro";
+import Semana from "../components/Semana.astro";
 import { enlaceEstudiante } from "../config";
 import Layout from "../layouts/Layout.astro";
 
-const barras = [
-	{ n: "Pedido", min: 2 },
-	{ n: "Cocina", min: 6 },
-	{ n: "Armado", min: 9 },
-	{ n: "Entrega", min: 3 },
-];
-const semana = [
-	{ cuando: "Sábado", titulo: "Conoces el reto", texto: "Te presentamos el problema en vivo y haces tus preguntas.", vivo: true },
-	{ cuando: "Domingo a martes", titulo: "Buscas la causa", texto: "Avanzas con tu equipo, una guía paso a paso y cursos gratis." },
-	{ cuando: "Miércoles", titulo: "Subes tu avance", texto: "Tu diagnóstico inicial, en pocas líneas. Es obligatorio. Después armas tu propuesta." },
-	{ cuando: "Viernes, 6\u00a0p.\u00a0m.", titulo: "Entregas", texto: "Subes cinco láminas y un video de 30 segundos con tu equipo y su conclusión." },
-	{ cuando: "Sábado", titulo: "Defiendes en vivo", texto: "Tu equipo presenta en 3 minutos y cada integrante responde preguntas en los otros 5.", vivo: true },
-];
 const logros = [
 	{ t: "Sello Validado", p: "Tu equipo entregó a tiempo y su propuesta pasó nuestra revisión." },
 	{ t: "Sello Defendido", p: "Tu equipo presentó en vivo, respondió preguntas y aprobó." },
 	{ t: "Carta firmada por la empresa", p: "Solo en casos reales. La empresa puede elegir a 1 o 2 equipos para ejecutar un piloto de 2 semanas y medir su propuesta. Después puede firmarles una carta sobre su trabajo." },
-];
-const rutas = [
-	{ n: "Operaciones", q: "Por qué un pedido demora o se pierde material", a: "Ingeniería Industrial y otras ingenierías" },
-	{ n: "Data y BI", q: "Qué dicen los datos sobre dónde se pierde dinero", a: "Sistemas, Software y Datos" },
-	{ n: "Finanzas", q: "Por qué falta caja aunque la empresa venda", a: "Economía, Finanzas y Contabilidad" },
-	{ n: "Comercial", q: "Por qué los interesados no llegan a comprar", a: "Administración, Marketing y Comunicaciones" },
 ];
 // `d` es un ícono propio del tema. No usar logos de los proveedores, ni imitarlos, sin su permiso escrito.
 const cursos = [
@@ -84,36 +66,14 @@ const preguntas = [
 			</div>
 		</div>
 		<div class="grid place-items-center bg-navy px-[clamp(1.25rem,4vw,4rem)] py-[clamp(2.75rem,5vw,4.5rem)]">
-			<div class="relative w-full max-w-125 pb-14.5">
-				<div class="flex flex-col gap-4.5 rounded-md bg-white p-[clamp(1.25rem,2.6vw,2.125rem)]">
-					<p class="flex justify-between gap-3 text-[0.8125rem] text-muted"><span>Lámina 1 de 5</span><span>Ejemplo</span></p>
-					<p class="font-serif text-[clamp(1.4375rem,2.2vw,1.8125rem)] leading-[1.15] font-semibold tracking-[-0.015em]">El pedido no demora en cocina. Demora al armarlo.</p>
-					<ul class="flex flex-col gap-2.5 text-sm">
-						{
-							barras.map((b, i) => (
-								<li class="grid grid-cols-[62px_1fr_48px] items-center gap-2.5">
-									<span>{b.n}</span>
-									<span class:list={["load-grow h-6", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%;animation-delay:${i * 100}ms`} />
-									<span class="text-right font-semibold">{b.min} min</span>
-								</li>
-							))
-						}
-					</ul>
-					<p class="pr-32 pb-1.5 text-sm text-muted">Propuesta: una persona fija en armado durante la hora punta.</p>
-				</div>
-				<div class="load-stamp absolute -right-1 bottom-0"><Sello /></div>
-			</div>
+			<Celular />
 		</div>
 	</section>
 
 	<Prueba />
 
 	<section id="como" class="wrap section-y flex flex-col gap-[clamp(2rem,4vw,3.25rem)]">
-		<div class="flex flex-col gap-3">
-			<h2 class="text-title">Un reto, de sábado a sábado.</h2>
-			<p class="text-lg text-muted">Nos conectamos los sábados a las 10&nbsp;a.&nbsp;m., hora de Lima.</p>
-		</div>
-		<Pasos pasos={semana} class="md:grid-cols-5" />
+		<Semana />
 		<div class="border-t border-line pt-6">
 			<p class="text-muted">Los cursos gratis que te sugerimos:</p>
 			<ul class="mt-5 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
@@ -206,26 +166,7 @@ const preguntas = [
 		</figure>
 	</section>
 
-	<section id="rutas" class="bg-cream">
-		<div class="wrap section-y flex flex-col gap-9">
-			<div class="flex flex-col gap-3">
-				<h2 class="text-title">Hay un problema para lo que estudias.</h2>
-				<p class="text-lg text-muted">Cuéntanos qué estudias y te sugerimos una ruta. Tú decides cuál seguir.</p>
-			</div>
-			<ul class="border-b border-line">
-				{
-					rutas.map((r) => (
-						<li class="reveal grid items-baseline gap-x-8 gap-y-1.5 border-t border-line py-6 md:grid-cols-[1fr_2.4fr_1.4fr]">
-							<h3 class="text-lg font-semibold">{r.n}</h3>
-							<p class="font-serif text-[clamp(1.375rem,2.1vw,1.6875rem)] leading-[1.22] font-semibold tracking-[-0.01em] text-balance">{r.q}</p>
-							<p class="text-base text-muted">{r.a}</p>
-						</li>
-					))
-				}
-			</ul>
-			<p class="font-medium">¿Estudias otra carrera? También puedes participar.</p>
-		</div>
-	</section>
+	<Rutas />
 
 	<section id="equipo" class="wrap section-y flex flex-col gap-9">
 		<div class="flex flex-col gap-3">
