@@ -1,0 +1,31 @@
+---
+// shortcut: saludo de temporada, se quita a mano; borrar este archivo y su uso en la portada a mediados de enero de 2027.
+const rayos = Array.from({ length: 12 }, (_, i) => {
+	const a = (i * Math.PI) / 6;
+	const largo = i % 2 ? 17 : 24;
+	const punto = (r: number) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+	return `M${punto(7)}L${punto(largo)}`;
+});
+const fuegos = [
+	{ x: 34, y: 34, s: 1, c: "stroke-coral", d: 200 },
+	{ x: 84, y: 20, s: 0.6, c: "stroke-white", d: 650 },
+	{ x: 112, y: 42, s: 0.75, c: "stroke-steel", d: 1000 },
+];
+---
+
+<div class="overflow-hidden bg-navy-soft text-white">
+	<div class="wrap flex items-center justify-center gap-3 sm:gap-6">
+		{
+			["", "order-1 -scale-x-100 max-sm:hidden"].map((lado) => (
+				<svg viewBox="0 0 140 66" aria-hidden="true" class:list={["h-14 w-auto shrink-0", lado]} fill="none" stroke-width="2.5" stroke-linecap="round">
+					{fuegos.map((f) => (
+						<g transform={`translate(${f.x} ${f.y}) scale(${f.s})`} class={f.c}>
+							{rayos.map((d) => <path pathLength="1" class="load-trace" style={`animation-delay:${f.d}ms`} d={d} />)}
+						</g>
+					))}
+				</svg>
+			))
+		}
+		<p class="py-2.5 leading-snug"><strong class="font-serif text-xl font-semibold">Feliz 2027.</strong> <span class="text-on-navy">Empieza el año con tu primer reto.</span></p>
+	</div>
+</div>
