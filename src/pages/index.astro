@@ -14,7 +14,7 @@ import Preguntas from "../components/Preguntas.astro";
 import Prueba from "../components/Prueba.astro";
 import Rutas from "../components/Rutas.astro";
 import Semana from "../components/Semana.astro";
-import { enlaceEstudiante } from "../config";
+import { enlaceApp } from "../config";
 import Layout from "../layouts/Layout.astro";
 
 const logros = [
@@ -62,7 +62,7 @@ const preguntas = [
 				<h1 class="text-hero tracking-tight">Experiencia real antes de tu primer empleo.</h1>
 				<p class="max-w-[30em] text-[clamp(1.0625rem,1.5vw,1.25rem)] text-muted">Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.</p>
 				<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-					<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
+					<a href={enlaceApp("inicio")} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
 					<a href="#prueba" class="link">Haz un mini reto</a>
 				</div>
 				<p class="text-base text-muted"><strong class="font-semibold text-ink">Primer reto: del 16 al 23 de enero, con una empresa de iluminación.</strong> 6 equipos de 3. Inscripciones desde el 9 de enero.</p>
@@ -133,9 +133,9 @@ const preguntas = [
 		<div class="flex flex-col items-center gap-5">
 			<Firma aria-hidden="true" class="h-18 w-auto" />
 			<h2 class="text-[clamp(2.5rem,5vw,4rem)] leading-[1.05]">Hazlo. Demuéstralo.</h2>
-			<p class="text-lg text-muted">Escríbenos por WhatsApp y prepárate para tu primer reto.</p>
+			<p class="text-lg text-muted">Crea tu cuenta y prepárate para tu primer reto.</p>
 			<div class="flex flex-wrap items-center justify-center gap-x-6.5 gap-y-2">
-				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="cierre">Empieza gratis</a>
+				<a href={enlaceApp("cierre")} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="cierre">Empieza gratis</a>
 				<a href="/empresas/" class="link">Soy empresa</a>
 			</div>
 		</div>

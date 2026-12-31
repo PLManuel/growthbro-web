@@ -23,7 +23,7 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeSc
 
 - Textos en español del Perú, de tú, con frases cortas.
 - No inventar cifras, testimonios, clientes ni alianzas. Todo dato de ejemplo lleva su rótulo.
-- La landing no inicia sesión ni guarda datos personales: el contacto es por WhatsApp o correo.
+- La landing no inicia sesión ni guarda datos personales: los estudiantes se registran en la app (`enlaceApp` en `src/config.ts`) y las empresas escriben por WhatsApp o correo.
 - HTML y CSS primero. JavaScript solo donde haya interacción.
 - Accesible: contraste AA, uso con teclado y `prefers-reduced-motion`.
 - El repositorio es público: nada de claves, datos personales ni documentos internos.
