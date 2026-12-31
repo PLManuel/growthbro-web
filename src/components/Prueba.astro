@@ -36,8 +36,8 @@ const pasos = [
 const costos = [
 	{ k: "ganancia", n: "Ganancia", c: "bg-white" },
 	{ k: "imprevistos", n: "Imprevistos", c: "bg-coral" },
-	{ k: "obra", n: "Mano de obra", c: "bg-on-navy" },
-	{ k: "materiales", n: "Materiales", c: "bg-steel" },
+	{ k: "obra", n: "Mano de obra", c: "bg-cielo" },
+	{ k: "materiales", n: "Materiales", c: "bg-cielo-medio" },
 ];
 const columnas = [
 	{ id: "cotizar", montos: [25, 0, 30, 45] },
@@ -50,108 +50,100 @@ const lecturas = [
 ];
 ---
 
-<section id="prueba" data-obra="0" class="group/prueba bg-brand-soft">
-	<div class="wrap section-y grid gap-x-20 gap-y-8 md:grid-cols-2">
-		<div class="flex flex-col gap-3.5 max-md:contents">
-			<h2 class="text-title">Así se siente un reto.</h2>
-			<p class="text-lg text-muted max-md:-mt-4">Tres decisiones sobre un problema de empresa. No necesitas cuenta.</p>
-			<div class="mt-3 rounded-[14px] bg-navy p-[clamp(1.25rem,3vw,2rem)] text-white max-md:order-1">
-				<p class="font-semibold">De cada S/&nbsp;100 que cobra la empresa</p>
-				<div aria-hidden="true" class="mt-4.5 grid grid-cols-2 gap-4.5">
-					{
-						columnas.map((col) => (
-							<div>
-								<p class="mb-2 text-sm text-on-navy">
-									{col.id === "cotizar" ? "Al cotizar" : <><span class="group-data-[obra=2]/prueba:hidden">Al cerrar</span><span class="hidden group-data-[obra=2]/prueba:inline">Tu meta</span></>}
-								</p>
-								<div class="flex h-68 flex-col overflow-hidden rounded-md">
-									{costos.map((c, i) => (
-										<p
-											data-monto={`${col.id}-${c.k}`}
-											style={`height:${col.montos[i]}%`}
-											class:list={[
-												"flex shrink-0 items-center justify-between overflow-hidden px-2.5 text-[0.8125rem] leading-[1.15] font-semibold text-ink transition-[height,background-color] duration-700 motion-reduce:transition-none",
-												c.c,
-												i > 0 && "group-data-[obra=0]/prueba:bg-on-navy group-data-[obra=0]/prueba:text-transparent",
-											]}
-										>
-											<span>{c.n}</span><span data-valor>{col.montos[i]}</span>
-										</p>
-									))}
-								</div>
-							</div>
-						))
-					}
-				</div>
-				<div aria-live="polite" class="mt-4.5 min-h-20">
-					{lecturas.map((l, i) => <p data-lectura={i} hidden={i > 0}>{l}</p>)}
-				</div>
-				<p class="text-sm text-on-navy">Caso de ejemplo, con montos inventados.</p>
-			</div>
+<section id="prueba" data-obra="0" class="group/prueba bg-white">
+	<div class="wrap section-y flex flex-col gap-9">
+		<div class="flex flex-col items-center gap-3 text-center">
+			<h2 class="text-title">Mira un reto por dentro.</h2>
+			<p class="text-lg text-muted">Tres decisiones sobre un problema de empresa. No necesitas cuenta.</p>
 		</div>
-		<div>
-			{
-				pasos.map((paso, i) => (
-					<div data-paso={i + 1} hidden={i > 0} class="group appear">
-						<div class="flex flex-col gap-5.5">
-							<div class="grid grid-cols-3 gap-1.5" aria-hidden="true">
-								{pasos.map((_, j) => <span class:list={["h-1", j <= i ? "bg-brand" : "bg-line"]} />)}
-							</div>
-							<h3 tabindex="-1" class="font-semibold outline-none">
-								<span class="font-normal text-muted">Paso {i + 1} de {pasos.length} ·</span> {paso.titulo}
-							</h3>
-							<div id={`pregunta-${i + 1}`} class="flex flex-col gap-4 text-[clamp(1.1875rem,1.8vw,1.4375rem)] leading-[1.45] font-medium">
-								<p>{paso.texto}</p>
-								{paso.comite && (
-									<div class="flex items-end gap-4 rounded-[14px] bg-navy px-4.5 pt-4.5 text-white">
-										<svg viewBox="34 24 92 86" aria-hidden="true" class="w-20 shrink-0 sm:w-24"><g fill="#b9c8ff"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
-										<div class="self-center pb-4.5">
-											<p class="text-sm font-normal text-on-navy">Comité</p>
-											<p class="mt-1">{paso.comite}</p>
-										</div>
-									</div>
-								)}
-							</div>
-							<div role="group" aria-labelledby={`pregunta-${i + 1}`} class="flex flex-col gap-2.5">
-								{paso.opciones.map((o) => (
-									<button
-										type="button"
-										aria-pressed="false"
-										data-opcion={o.k}
-										class:list={[
-											"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left transition-colors hover:border-line aria-pressed:border-ink",
-											o.ok && "group-data-lista:border-ok group-data-lista:bg-ok-soft",
-										]}
-									>
-										<b>{o.k}</b>
-										<span class="grow">{o.t}</span>
-										{o.ok && (
-											<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Mejor respuesta" class="hidden shrink-0 self-center text-ok group-data-lista:block"><path d="M4 10.5 8.5 15 16 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-										)}
-									</button>
+		<div class="grid rounded-[28px] bg-brand-soft md:grid-cols-2">
+			<div class="sticky top-17 z-10 max-md:[@media(max-height:640px)]:static self-start rounded-t-[28px] bg-brand px-5 py-4 text-white md:top-22 md:flex md:h-full md:flex-col md:justify-center md:rounded-l-[28px] md:rounded-tr-none md:p-11">
+				<p class="font-serif text-base leading-tight font-semibold md:mb-7 md:text-[1.75rem]">De cada S/&nbsp;100 que cobra la empresa</p>
+				<div aria-hidden="true" class="mt-3 flex flex-col gap-2 md:gap-5">
+					{columnas.map((col) => (
+						<div class="grid grid-cols-[5rem_1fr] items-center gap-2 text-sm md:grid-cols-1 md:text-base">
+							<p>{col.id === "cotizar" ? "Al cotizar" : <><span class="group-data-[obra=2]/prueba:hidden">Al cerrar</span><span class="hidden group-data-[obra=2]/prueba:inline">Tu meta</span></>}</p>
+							<div class="flex h-8 overflow-hidden rounded-lg md:h-16">
+								{costos.map((c, i) => (
+									<p data-monto={`${col.id}-${c.k}`} style={`width:${col.montos[i]}%`} class:list={["grid shrink-0 place-items-center overflow-hidden text-sm font-bold text-ink transition-[width,background-color] duration-700 motion-reduce:transition-none md:text-lg", c.c, i > 0 && "group-data-[obra=0]/prueba:bg-cielo-medio group-data-[obra=0]/prueba:text-transparent"]}><span data-valor>{col.montos[i]}</span></p>
 								))}
 							</div>
-							<div aria-live="polite">
-								{paso.opciones.map((o) => <p data-respuesta={o.k} hidden class="appear"><strong>{o.h}</strong> {o.p}</p>)}
-							</div>
-							<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
-								{i < pasos.length - 1 ? (
-									<button type="button" data-ir={i + 2} class="btn cursor-pointer">Siguiente</button>
-								) : (
-									<>
-										<p class="border-t border-line pt-5 text-lg">Buscaste la causa, elegiste una propuesta y la defendiste. En un reto lo haces con tu equipo, en 1 semana y en vivo.</p>
-										<div class="flex flex-wrap items-center gap-x-6.5 gap-y-2">
-											<a href={enlaceMiniReto} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="prueba">Empieza gratis</a>
-											<button type="button" data-ir="1" class="link cursor-pointer text-base">Volver a empezar</button>
+						</div>
+					))}
+				</div>
+				<ul aria-hidden="true" class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] md:mt-5 md:text-sm">
+					{costos.map((c, i) => <li class:list={["flex items-center gap-1.5", i > 0 && "group-data-[obra=0]/prueba:hidden"]}><span class:list={["size-3 rounded-sm", c.c]} />{c.n}</li>)}
+					<li class="hidden items-center gap-1.5 group-data-[obra=0]/prueba:flex"><span class="size-3 rounded-sm bg-cielo-medio" />Costos</li>
+				</ul>
+				<div aria-live="polite" class="mt-3 min-h-12 leading-snug font-medium md:mt-7 md:min-h-20 md:text-xl">
+					{lecturas.map((l, i) => <p data-lectura={i} hidden={i > 0} class="appear">{l}</p>)}
+				</div>
+			</div>
+			<div class="p-[clamp(1.25rem,3.6vw,2.75rem)]">
+				{
+					pasos.map((paso, i) => (
+						<div data-paso={i + 1} hidden={i > 0} class="group appear">
+							<div class="flex flex-col gap-5.5">
+								<div class="grid grid-cols-3 gap-1.5" aria-hidden="true">
+									{pasos.map((_, j) => <span class:list={["h-1", j <= i ? "bg-brand" : "bg-line"]} />)}
+								</div>
+								<h3 tabindex="-1" class="font-semibold outline-none max-md:scroll-mt-72">
+									<span class="font-normal text-muted">Paso {i + 1} de {pasos.length} ·</span> {paso.titulo}
+								</h3>
+								<div id={`pregunta-${i + 1}`} class="flex flex-col gap-4 text-[clamp(1.1875rem,1.8vw,1.4375rem)] leading-[1.45] font-medium">
+									<p>{paso.texto}</p>
+									{paso.comite && (
+										<div class="flex items-end gap-4 rounded-[14px] bg-brand px-4.5 pt-4.5 text-white">
+											<svg viewBox="34 24 92 86" aria-hidden="true" class="w-20 shrink-0 sm:w-24"><g class="fill-cielo"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
+											<div class="self-center pb-4.5">
+												<p class="text-sm font-normal">Comité</p>
+												<p class="mt-1">{paso.comite}</p>
+											</div>
 										</div>
-									</>
-								)}
+									)}
+								</div>
+								<div role="group" aria-labelledby={`pregunta-${i + 1}`} class="flex flex-col gap-2.5">
+									{paso.opciones.map((o) => (
+										<button
+											type="button"
+											aria-pressed="false"
+											data-opcion={o.k}
+											class:list={[
+												"flex cursor-pointer items-baseline gap-3.5 rounded-[14px] border-2 border-white bg-white px-4.5 py-3.5 text-left transition-colors hover:border-line aria-pressed:border-ink",
+												o.ok && "group-data-lista:border-ok group-data-lista:bg-ok-soft",
+											]}
+										>
+											<b>{o.k}</b>
+											<span class="grow">{o.t}</span>
+											{o.ok && (
+												<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Mejor respuesta" class="hidden shrink-0 self-center text-ok group-data-lista:block"><path d="M4 10.5 8.5 15 16 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+											)}
+										</button>
+									))}
+								</div>
+								<div aria-live="polite">
+									{paso.opciones.map((o) => <p data-respuesta={o.k} hidden class="appear"><strong>{o.h}</strong> {o.p}</p>)}
+								</div>
+								<div class="hidden flex-col items-start gap-4 group-data-lista:flex">
+									{i < pasos.length - 1 ? (
+										<button type="button" data-ir={i + 2} class="btn cursor-pointer">Siguiente</button>
+									) : (
+										<>
+											<p class="border-t border-line pt-5 text-lg">Buscaste la causa, elegiste una propuesta y la defendiste. En un reto lo haces con tu equipo, en 1 semana y en vivo.</p>
+											<div class="flex flex-wrap items-center gap-x-6.5 gap-y-2">
+												<a href={enlaceMiniReto} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="prueba">Empieza gratis</a>
+												<button type="button" data-ir="1" class="link cursor-pointer text-base">Volver a empezar</button>
+											</div>
+										</>
+									)}
+								</div>
 							</div>
 						</div>
-					</div>
-				))
-			}
+					))
+				}
+			</div>
 		</div>
+		<p class="-mt-4 text-center text-sm text-muted">Caso de ejemplo, con montos inventados.</p>
 	</div>
 </section>
 
@@ -165,7 +157,7 @@ const lecturas = [
 		prueba.dataset.obra = String(etapa);
 		for (const [k, v] of Object.entries(etapa === 2 ? { ganancia: 19, imprevistos: 6 } : { ganancia: 7, imprevistos: 18 })) {
 			const barra = prueba.querySelector<HTMLElement>(`[data-monto="cerrar-${k}"]`)!;
-			barra.style.height = `${v}%`;
+			barra.style.width = `${v}%`;
 			barra.querySelector("[data-valor]")!.textContent = String(v);
 		}
 		for (const l of prueba.querySelectorAll<HTMLElement>("[data-lectura]")) l.hidden = l.dataset.lectura !== String(etapa);

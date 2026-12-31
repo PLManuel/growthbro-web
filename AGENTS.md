@@ -31,7 +31,7 @@ Landing de Growthbro, en `growthbro.pe`. Sitio estático hecho con Astro, TypeSc
 
 ## Marca
 
-- Azul `#2251FF` solo para acciones y sellos. Azul marino `#051C2C`, texto `#0B1220`, texto secundario `#4B5563`.
+- Azul `#2251FF` para acciones, sellos y fondos de tarjetas. Las tarjetas de rutas y de la semana usan además azul marino, `ok` y `ladrillo`, con texto blanco. Azul marino `#051C2C`, texto `#0B1220`, texto secundario `#4B5563`.
 - Source Serif 4 (600) en títulos; Inter en el resto.
 - El logo va sin recuadro. `icono` junto al nombre y hasta 48 px; `firma` en tamaños mayores.
 

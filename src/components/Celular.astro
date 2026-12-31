@@ -1,5 +1,5 @@
 ---
-import Sello from "./Sello.astro";
+import Firma from "../../brand/firma.svg";
 
 const dias = ["S", "D", "L", "M", "M", "J", "V", "S"];
 const barras = [
@@ -10,10 +10,10 @@ const barras = [
 ];
 ---
 
-<figure class="flex w-full flex-col items-center gap-11">
+<figure class="flex w-full flex-col items-center gap-9">
 	<div data-al-ver role="img" aria-label="Ejemplo de la app: el equipo termina la semana, muestra su lámina, responde al comité y gana el sello Defendido" class="relative w-full max-w-80">
-		<div class="rounded-[44px] bg-[#16384d] p-2.25 outline-[1.5px] -outline-offset-1 outline-[#3b5b6f]">
-			<div class="overflow-hidden rounded-[36px] bg-cream pb-24 text-[0.8125rem] leading-[1.4] text-ink">
+		<div class="rounded-[44px] bg-noche p-2.5 shadow-[0_40px_80px_-30px_rgba(5,28,44,.45)]">
+			<div class="overflow-hidden rounded-[35px] bg-cream pb-26 text-[0.8125rem] leading-[1.4] text-ink">
 				<p class="flex justify-between px-6 pt-3 pb-1.5 font-semibold"><span>10:07</span><span>Sábado</span></p>
 				<div class="px-4.5 pt-2 pb-3.5">
 					<p class="text-muted">Reto de práctica</p>
@@ -23,13 +23,13 @@ const barras = [
 					{
 						dias.map((d, i) => (
 							<li class="last:font-bold last:text-ink">
-								<span class="mb-1 block h-1.25 bg-line"><span class="load-grow block h-full bg-navy" style={`animation-duration:.28s;animation-delay:${300 + i * 240}ms`} /></span>
+								<span class="mb-1 block h-1.25 bg-line"><span class="load-grow block h-full bg-brand" style={`animation-duration:.28s;animation-delay:${150 + i * 90}ms`} /></span>
 								{d}
 							</li>
 						))
 					}
 				</ol>
-				<div class="mx-3 rounded-md border border-line bg-white p-3.5">
+				<div class="mx-3 rounded-2xl border border-line bg-white p-3.5">
 					<p class="text-muted">Lámina 1 de 5</p>
 					<p class="mt-1 mb-3 font-serif text-[1.0625rem] leading-[1.18] font-semibold tracking-[-0.015em] text-balance">El pedido no demora en cocina. Demora al armarlo.</p>
 					<ul class="flex flex-col gap-1.5">
@@ -37,7 +37,7 @@ const barras = [
 							barras.map((b, i) => (
 								<li class="grid grid-cols-[50px_1fr_42px] items-center gap-2">
 									<span>{b.n}</span>
-									<span class:list={["load-grow h-3.5", b.min === 9 ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / 9) * 100}%;animation-delay:${2300 + i * 100}ms`} />
+									<span class:list={["load-grow h-3.5", b.min === 9 ? "bg-brand" : "bg-cielo-suave"]} style={`width:${(b.min / 9) * 100}%;animation-delay:${700 + i * 90}ms`} />
 									<span class="text-right font-semibold">{b.min} min</span>
 								</li>
 							))
@@ -45,14 +45,14 @@ const barras = [
 					</ul>
 				</div>
 				<div class="mx-3 mt-3 flex flex-col gap-2">
-					<p class="appear mr-[14%] rounded-[14px] rounded-bl-[3px] bg-navy px-3 py-2 text-white" style="animation-delay:3.1s"><span class="block text-on-navy">Comité</span>¿Fueron días normales?</p>
-					<p class="appear ml-[14%] rounded-[14px] rounded-br-[3px] bg-mist px-3 py-2" style="animation-delay:3.9s"><span class="block text-muted">Tu equipo</span>Sí. Medimos 30 pedidos, un viernes y un sábado.</p>
+					<p class="appear mr-[14%] rounded-[14px] rounded-bl-[3px] bg-navy px-3 py-2 text-white" style="animation-delay:1.3s"><span class="block text-on-navy">Comité</span>¿Fueron días normales?</p>
+					<p class="appear ml-[14%] rounded-[14px] rounded-br-[3px] bg-mist px-3 py-2" style="animation-delay:1.8s"><span class="block text-muted">Tu equipo</span>Sí. Medimos 30 pedidos, un viernes y un sábado.</p>
 				</div>
 			</div>
 		</div>
-		<div class="load-stamp absolute -right-3 -bottom-8" style="animation-delay:4.8s"><Sello /></div>
+		<div class="absolute -bottom-5 -left-3 -rotate-3 sm:-left-12"><div class="appear flex items-center gap-3.5 rounded-[20px] bg-white py-3.5 pr-6 pl-4 shadow-[0_24px_50px_-18px_rgba(5,28,44,.45)]" style="animation-delay:2.3s"><span class="load-stamp grid size-15 -rotate-9 place-items-center rounded-full bg-brand" style="animation-delay:2.5s"><Firma width="36" height="26" aria-hidden="true" class="[&_path]:fill-white" /></span><p class="leading-tight"><b class="block text-[1.0625rem]">Tu nombre</b><span class="mt-1 block text-sm font-semibold text-ok">Defendido el sábado</span></p></div></div>
 	</div>
-	<figcaption class="text-sm text-on-navy">Vista de ejemplo, con datos inventados.</figcaption>
+	<figcaption class="text-sm text-muted">Vista de ejemplo, con datos inventados.</figcaption>
 </figure>
 
 <script>

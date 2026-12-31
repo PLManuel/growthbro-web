@@ -7,8 +7,8 @@ import miguel from "../assets/equipo/miguel.jpg";
 import valentino from "../assets/equipo/valentino.jpg";
 import AnoNuevo from "../components/AnoNuevo.astro";
 import Celular from "../components/Celular.astro";
-import Casos from "../components/Casos.astro";
-import Cierre from "../components/Cierre.astro";
+import Cursos from "../components/Cursos.astro";
+import Sabado from "../components/Sabado.astro";
 import Laminas from "../components/Laminas.astro";
 import Preguntas from "../components/Preguntas.astro";
 import Prueba from "../components/Prueba.astro";
@@ -55,132 +55,63 @@ const preguntas = [
 >
 	<AnoNuevo />
 
-	<section class="grid overflow-x-clip md:grid-cols-2">
-		<div class="flex w-full max-w-150 flex-col items-start gap-5.5 px-5 py-[clamp(2.5rem,4.6vw,5rem)] md:justify-self-end md:pr-[clamp(1.25rem,4vw,3.5rem)]">
-			<p class="text-[0.9375rem] font-semibold text-muted">Para universitarios · 1 semana</p>
-			<h1 class="text-hero tracking-tight">Experiencia real antes de tu primer empleo.</h1>
-			<p class="max-w-[32em] text-[clamp(1.0625rem,1.5vw,1.25rem)] text-muted">
-				Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.
-			</p>
-			<div class="mt-1.5 flex flex-col items-start gap-2">
-				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
-				<p class="mt-2 text-base text-muted"><strong class="font-semibold text-ink">Primer reto: del 16 al 23 de enero, con una empresa de iluminación.</strong> 6 equipos de 3. Inscripciones desde el 9 de enero.</p>
-				<a href="#prueba" class="link text-base">Haz un mini reto, sin registrarte</a>
+	<section class="overflow-x-clip">
+		<div class="wrap grid items-center gap-x-10 gap-y-12 pt-[clamp(2.5rem,5vw,4.5rem)] pb-12 md:grid-cols-[1.25fr_1fr]">
+			<div class="flex flex-col items-start gap-5.5">
+				<p class="text-[0.9375rem] font-semibold text-brand">Gratis para universitarios</p>
+				<h1 class="text-hero tracking-tight">Experiencia real antes de tu primer empleo.</h1>
+				<p class="max-w-[30em] text-[clamp(1.0625rem,1.5vw,1.25rem)] text-muted">Resuelve en equipo un problema de empresa. En 1 semana defiendes tu propuesta en vivo y, si apruebas, ganas un sello verificado para tu portafolio.</p>
+				<div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+					<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="inicio">Empieza gratis</a>
+					<a href="#prueba" class="link">Haz un mini reto</a>
+				</div>
+				<p class="text-base text-muted"><strong class="font-semibold text-ink">Primer reto: del 16 al 23 de enero, con una empresa de iluminación.</strong> 6 equipos de 3. Inscripciones desde el 9 de enero.</p>
 			</div>
-		</div>
-		<div class="grid place-items-center bg-navy px-[clamp(1.25rem,4vw,4rem)] py-[clamp(2.75rem,5vw,4.5rem)]">
 			<Celular />
 		</div>
 	</section>
 
+	<Cursos cursos={cursos} />
+	<Sabado />
+	<Rutas />
 	<Prueba />
 
-	<section id="como" class="wrap section-y flex flex-col gap-[clamp(2rem,4vw,3.25rem)]">
+	<section id="como" class="wrap section-y">
 		<Semana />
-		<div class="border-t border-line pt-6">
-			<p class="text-muted">Los cursos gratis que te sugerimos:</p>
-			<ul class="mt-5 grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
-				{cursos.map((c) => (
-					<li class="flex items-center gap-3.5 lg:flex-col lg:items-start">
-						<svg viewBox="0 0 32 32" class="size-9 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={c.d} /></svg>
-						<p>
-							<span class="block text-lg leading-snug font-semibold">{c.tema}</span>
-							<span class="block text-muted">{c.de}</span>
-						</p>
-					</li>
-				))}
-			</ul>
-		</div>
 	</section>
 
 	<Laminas titulo="Esto es lo que entregas el viernes." texto="Cinco láminas, con la conclusión primero, además del video. Pásalas y mira qué diría el comité." />
 
-	<Casos />
-
-	<section id="sabado" class="bg-navy text-white">
-		<div class="wrap section-y grid items-center gap-x-18 gap-y-10 md:grid-cols-[1fr_1.5fr]">
-			<div class="flex flex-col gap-4">
-				<p class="text-[0.9375rem] font-semibold text-[#b9c8ff]">En vivo, por videollamada</p>
-				<h2 class="text-[clamp(2.125rem,4vw,3.25rem)] leading-[1.06]">Ocho minutos para defender tu idea.</h2>
-				<p class="text-lg text-on-navy">Tu equipo presenta en 3 minutos y cada integrante responde preguntas en los otros 5. Pregunta el comité de Growthbro y, en los casos reales, también la empresa. Te vas con comentarios para mejorar.</p>
-			</div>
-			<figure class="flex flex-col gap-3">
-				<div role="img" aria-label="Ilustración de una videollamada: un equipo comparte su lámina y el comité de Growthbro pregunta" class="grid gap-2.5 rounded-[14px] bg-navy-soft p-2.5 sm:grid-cols-[2.4fr_1fr]">
-					<div class="flex flex-col gap-4.5 rounded-lg bg-white p-[clamp(1.125rem,2.4vw,1.875rem)] text-ink">
-						<span class="font-serif text-[clamp(1.25rem,2vw,1.625rem)] leading-[1.2] font-semibold">Con una persona fija en armado, el pedido sale antes.</span>
-						<div class="flex flex-col gap-3 text-sm">
-							<div class="flex flex-col gap-1"><span>Hoy: 20 min</span><span class="h-7.5 bg-on-navy"></span></div>
-							<div class="flex flex-col gap-1"><span>Meta: 14 min</span><span class="view-shrink h-7.5 w-[70%] bg-navy"></span></div>
-						</div>
-					</div>
-					<div class="grid grid-cols-2 gap-2.5 sm:grid-cols-1">
-						<div class="relative min-h-31 overflow-hidden rounded-lg bg-[#1b3d54]">
-							<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 size-full"><g fill="#7f9bad"><circle cx="50" cy="55" r="17" /><path d="M20 112c0-24 13-36 30-36s30 12 30 36z" /></g><g fill="#a9becb"><circle cx="106" cy="50" r="18" /><path d="M72 112c0-27 15-40 34-40s34 13 34 40z" /></g></svg>
-							<span class="absolute bottom-2 left-2 rounded bg-navy px-2 py-0.5 text-[0.8125rem]">Equipo</span>
-						</div>
-						<div class="relative min-h-31 overflow-hidden rounded-lg border-2 border-[#7c97ff] bg-[#1b3d54]">
-							<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMax slice" class="absolute inset-0 size-full"><g fill="#b9c8ff"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
-							<span class="absolute bottom-2 left-2 rounded bg-navy px-2 py-0.5 text-[0.8125rem]">Comité</span>
-						</div>
-					</div>
-				</div>
-				<figcaption class="text-sm text-on-navy">Ilustración con datos de ejemplo.</figcaption>
-			</figure>
-		</div>
-	</section>
-
-	<section id="logros" class="wrap section-y grid items-center gap-x-22 gap-y-12 md:grid-cols-[1.3fr_1fr]">
-		<div class="flex flex-col gap-4">
+	<section id="logros" class="wrap section-y flex flex-col gap-10">
+		<div class="flex flex-col items-center gap-3 text-center">
 			<h2 class="text-title">Algo que puedes mostrar en una entrevista.</h2>
-			<p class="text-lg text-muted">Growthbro revisa tu trabajo y respalda cada resultado con un sello.</p>
-			<div class="mt-3 border-b border-line">
-				{
-					logros.map((l) => (
-						<div class="reveal border-t border-line py-4.5">
-							<h3 class="mb-1 text-xl font-semibold">{l.t}</h3>
-							<p class="text-muted">{l.p}</p>
-						</div>
-					))
-				}
-			</div>
-			<p>Tus sellos aparecen en un portafolio con enlace propio, para tu CV o LinkedIn.</p>
+			<p class="max-w-[36em] text-lg text-muted">Tus sellos aparecen en un portafolio con enlace propio, para tu CV o LinkedIn.</p>
 		</div>
-		<figure class="flex flex-col gap-3">
-			<div class="overflow-clip rounded-md border border-line bg-cream">
-				<div class="bg-navy p-6.5 text-white">
-					<p class="font-serif text-[1.6875rem] leading-[1.15] font-semibold">Tu nombre</p>
-					<p class="mt-1.5 text-[0.9375rem] text-on-navy">Tu carrera · Ruta Operaciones</p>
-				</div>
-				<div class="flex flex-col gap-4.5 p-6.5">
-					<div>
-						<p class="text-sm text-muted">Reto de práctica</p>
-						<p class="mt-1 text-[1.1875rem] leading-[1.35] font-semibold">Reducir la demora de los pedidos en hora punta</p>
-					</div>
-					<div class="flex items-center gap-4">
-						<span class="view-stamp grid size-19 shrink-0 -rotate-9 place-items-center rounded-full bg-brand"><Firma width="44" height="31" aria-hidden="true" class="[&_path]:fill-white" /></span>
-						<div>
-							<p class="font-semibold">Sello Defendido</p>
-							<p class="text-[0.9375rem] text-muted">Verificado por Growthbro</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			<figcaption class="text-sm text-muted">Ejemplo. No corresponde a un estudiante real.</figcaption>
-		</figure>
+		<ul class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+			{logros.map((l, n) => (
+				<li class="flex flex-col items-start gap-2">
+					{n < 2 ? (
+						<span class:list={["mb-2 grid size-19 -rotate-9 place-items-center rounded-full border-2 border-brand", n && "bg-brand"]}><Firma width="44" height="31" aria-hidden="true" class={n ? "[&_path]:fill-white" : "[&_path]:fill-brand"} /></span>
+					) : (
+						<svg viewBox="0 0 60 76" class="mb-2 h-19" aria-hidden="true"><path d="M2 2h40l16 16v56H2z" fill="#fff" class="stroke-navy" stroke-width="3" stroke-linejoin="round" /><path d="M14 28h32M14 38h32M14 48h18" class="stroke-steel" stroke-width="3" /><path d="M14 63c6-8 8-6 8 0s6-6 10-3 6 2 12-2" fill="none" class="stroke-brand" stroke-width="3" stroke-linecap="round" /></svg>
+					)}
+					<h3 class="text-xl font-semibold">{l.t}</h3>
+					<p class="text-muted">{l.p}</p>
+				</li>
+			))}
+		</ul>
 	</section>
 
-	<Rutas />
-
-	<section id="equipo" class="wrap section-y flex flex-col gap-9">
-		<div class="flex flex-col gap-3">
+	<section id="equipo" class="bg-cream"><div class="wrap section-y flex flex-col gap-9">
+		<div class="flex flex-col items-center gap-3 text-center">
 			<h2 class="text-title">Quiénes estamos detrás.</h2>
 			<p class="text-lg text-muted">Preparamos los retos, revisamos tu trabajo y te acompañamos los sábados.</p>
 		</div>
 		<ul class="grid grid-cols-2 gap-x-4.5 gap-y-7 md:grid-cols-4">
 			{
 				equipo.map((m) => (
-					<li class="reveal flex flex-col gap-1">
-						<div class="relative mb-2 aspect-square overflow-hidden rounded-md bg-mist outline -outline-offset-1 outline-line">
+					<li class="flex flex-col gap-1 overflow-hidden rounded-3xl bg-white px-4 pb-3 sm:px-5">
+						<div class="relative -mx-4 mb-3 aspect-square overflow-hidden bg-mist sm:-mx-5">
 							<Image src={m.foto} alt={`Foto de ${m.n}`} class="absolute h-auto max-w-none" style={`width:${m.encuadre[0]}%;left:${m.encuadre[1]}%;top:${m.encuadre[2]}%`} />
 						</div>
 						<h3 class="leading-[1.3] font-semibold">{m.n}</h3>
@@ -190,13 +121,23 @@ const preguntas = [
 				))
 			}
 		</ul>
-		<p class="border-t border-line pt-6">Ya participan estudiantes de UTP, UPN, U. Autónoma, San Marcos, UNI y La Molina.</p>
-	</section>
+		<div class="flex flex-col items-center gap-4">
+			<p class="text-muted">Ya participan estudiantes de</p>
+			<ul class="flex flex-wrap justify-center gap-2.5">{["UTP", "UPN", "U. Autónoma", "San Marcos", "UNI", "La Molina"].map((u) => <li class="rounded-full bg-white px-5 py-2 font-semibold">{u}</li>)}</ul>
+		</div>
+	</div></section>
 
 	<Preguntas preguntas={preguntas} />
 
-	<Cierre titulo="Hazlo. Demuéstralo." texto="Escríbenos por WhatsApp y prepárate para tu primer reto.">
-		<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="cierre">Empieza gratis</a>
-		<a href="/empresas/" class="link text-white hover:text-on-navy">Soy empresa</a>
-	</Cierre>
+	<section class="px-5 py-[clamp(4.5rem,9vw,8rem)] text-center">
+		<div class="flex flex-col items-center gap-5">
+			<Firma aria-hidden="true" class="h-18 w-auto" />
+			<h2 class="text-[clamp(2.5rem,5vw,4rem)] leading-[1.05]">Hazlo. Demuéstralo.</h2>
+			<p class="text-lg text-muted">Escríbenos por WhatsApp y prepárate para tu primer reto.</p>
+			<div class="flex flex-wrap items-center justify-center gap-x-6.5 gap-y-2">
+				<a href={enlaceEstudiante} class="btn" data-umami-event="clic_estudiante" data-umami-event-seccion="cierre">Empieza gratis</a>
+				<a href="/empresas/" class="link">Soy empresa</a>
+			</div>
+		</div>
+	</section>
 </Layout>

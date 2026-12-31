@@ -1,0 +1,22 @@
+---
+interface Props { cursos: { tema: string; de: string; d: string }[] }
+const { cursos } = Astro.props;
+const tonos = ["bg-ok", "bg-brand", "bg-navy", "bg-ladrillo", "bg-brand"];
+---
+<section id="cursos" class="flex flex-col gap-5 pt-6 pb-[clamp(3rem,6vw,5rem)]">
+	<p class="px-5 text-center text-[0.9375rem] text-muted">Los cursos gratis que te sugerimos, justo cuando los necesitas.</p>
+	<ul class="sr-only">{cursos.map((c) => <li>{c.tema}, de {c.de}</li>)}</ul>
+	<div class="group/cinta flex flex-col items-center gap-3">
+		<div class="cinta w-full overflow-hidden" aria-hidden="true">
+			<div class="cinta-pista flex w-max">
+				{[0, 1, 2, 3].flatMap(() => cursos).map((c, i) => (
+					<div class="mr-4 flex items-center gap-3 rounded-[18px] border border-line bg-white py-3 pr-5 pl-3 whitespace-nowrap">
+						<span class:list={["grid size-11 place-items-center rounded-xl text-white", tonos[i % cursos.length]]}><svg viewBox="0 0 32 32" class="size-6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d={c.d} /></svg></span>
+						<span><b class="block text-[0.9375rem] leading-tight">{c.tema}</b><small class="text-[0.8125rem] text-muted">{c.de}</small></span>
+					</div>
+				))}
+			</div>
+		</div>
+		<label class="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-muted motion-reduce:hidden"><input type="checkbox" class="size-4 accent-brand" /> Pausar la cinta</label>
+	</div>
+</section>

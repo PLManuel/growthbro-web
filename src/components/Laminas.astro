@@ -45,9 +45,9 @@ const laminas = [
 const boton = "grid size-12 cursor-pointer place-items-center rounded-full bg-navy text-white transition-colors hover:bg-navy-soft aria-disabled:cursor-default aria-disabled:bg-white aria-disabled:text-muted";
 ---
 
-<section id="propuesta" class="bg-mist">
+<section id="propuesta" class="bg-cream">
 	<div class="wrap section-y flex flex-col gap-8" data-laminas>
-		<div class="flex flex-col gap-3">
+		<div class="flex flex-col items-center gap-3 text-center">
 			<h2 class="text-title">{titulo}</h2>
 			<p class="text-lg text-muted">{texto}</p>
 		</div>
@@ -61,7 +61,7 @@ const boton = "grid size-12 cursor-pointer place-items-center rounded-full bg-na
 			{
 				laminas.map((l, i) => (
 					<article class="grid w-[92%] shrink-0 snap-start grid-rows-[1fr_auto] gap-5 md:w-full md:grid-cols-[2.2fr_1fr] md:grid-rows-1 md:gap-8">
-						<div class="flex flex-col gap-5 rounded-md bg-white p-[clamp(1.25rem,3.4vw,2.75rem)] md:min-h-105">
+						<div class="flex flex-col gap-5 rounded-[28px] bg-white p-[clamp(1.25rem,3.4vw,2.75rem)] md:min-h-105">
 							<p class="text-sm text-muted">Lámina {i + 1} · {l.parte}</p>
 							<h3 class="max-w-[20em] font-serif text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.14] font-semibold tracking-[-0.015em] text-balance">{l.titulo}</h3>
 							{l.barras && (
@@ -69,7 +69,7 @@ const boton = "grid size-12 cursor-pointer place-items-center rounded-full bg-na
 									{l.barras.map((b) => (
 										<li class="grid grid-cols-[62px_1fr_52px] items-center gap-2.5">
 											<span>{b.n}</span>
-											<span class:list={["h-6", b.foco ? "bg-navy" : "bg-on-navy"]} style={`width:${(b.min / Math.max(...l.barras.map((x) => x.min))) * 100}%`} />
+											<span class:list={["h-6", b.foco ? "bg-brand" : "bg-cielo-suave"]} style={`width:${(b.min / Math.max(...l.barras.map((x) => x.min))) * 100}%`} />
 											<span class="text-right font-semibold">{b.min} min</span>
 										</li>
 									))}
@@ -79,10 +79,10 @@ const boton = "grid size-12 cursor-pointer place-items-center rounded-full bg-na
 								{l.puntos.map((p) => <li class="border-t border-line py-2.5 last:pb-0">{p}</li>)}
 							</ul>
 						</div>
-						<div class="flex items-end gap-4 rounded-[14px] bg-navy px-4.5 pt-4.5 text-white md:flex-col-reverse md:items-start md:justify-between md:self-center">
-							<svg viewBox="34 24 92 86" aria-hidden="true" class="w-20 shrink-0 md:w-28"><g fill="#b9c8ff"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
+						<div class="flex items-end gap-4 rounded-[28px] bg-brand px-4.5 pt-4.5 text-white md:flex-col-reverse md:items-start md:justify-between md:self-center">
+							<svg viewBox="34 24 92 86" aria-hidden="true" class="w-20 shrink-0 md:w-28"><g class="fill-cielo"><circle cx="80" cy="48" r="20" /><path d="M40 112c0-29 18-42 40-42s40 13 40 42z" /></g></svg>
 							<div class="self-center pb-4.5 md:self-start">
-								<p class="text-sm text-on-navy">Comité</p>
+								<p class="text-sm">Comité</p>
 								<p class="mt-1 text-lg leading-[1.45] font-medium">{l.comite}</p>
 							</div>
 						</div>

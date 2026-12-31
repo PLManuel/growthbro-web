@@ -7,13 +7,13 @@ const rayos = Array.from({ length: 12 }, (_, i) => {
 	return `M${punto(7)}L${punto(largo)}`;
 });
 const fuegos = [
-	{ x: 34, y: 34, s: 1, c: "stroke-coral", d: 200 },
+	{ x: 34, y: 34, s: 1, c: "stroke-white", d: 200 },
 	{ x: 84, y: 20, s: 0.6, c: "stroke-white", d: 650 },
-	{ x: 112, y: 42, s: 0.75, c: "stroke-steel", d: 1000 },
+	{ x: 112, y: 42, s: 0.75, c: "stroke-cielo", d: 1000 },
 ];
 ---
 
-<div class="overflow-hidden bg-navy-soft text-white">
+<div class="overflow-hidden bg-brand text-white">
 	<div class="wrap flex items-center justify-center gap-3 sm:gap-6">
 		{
 			["", "order-1 -scale-x-100 max-sm:hidden"].map((lado) => (
@@ -26,6 +26,6 @@ const fuegos = [
 				</svg>
 			))
 		}
-		<p class="py-2.5 leading-snug"><strong class="font-serif text-xl font-semibold">Feliz 2027.</strong> <span class="text-on-navy">Empieza el año con tu primer reto.</span></p>
+		<p class="py-2.5 leading-snug"><strong class="font-serif text-xl font-semibold">Feliz 2027.</strong> <span class="text-white">Empieza el año con tu primer reto.</span></p>
 	</div>
 </div>

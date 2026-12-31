@@ -25,17 +25,19 @@ const rutas = [
 		barras: [{ n: "Preguntan", v: 100 }, { n: "Reciben un precio", v: 30, foco: true }, { n: "Piden cambios", v: 20 }, { n: "Compran", v: 10 }],
 	},
 ];
-const texto = "fill-ink text-[13px] font-semibold";
+const fondos = ["bg-brand", "bg-ok", "bg-navy", "bg-ladrillo"];
+const activos = ["aria-selected:bg-brand", "aria-selected:bg-ok", "aria-selected:bg-navy", "aria-selected:bg-ladrillo"];
+const texto = "fill-white text-[13px] font-semibold";
 ---
 
-<section id="rutas" class="bg-navy text-white">
+<section id="rutas" class="bg-cream">
 	<div class="wrap section-y flex flex-col gap-9">
-		<div class="flex flex-col gap-3">
+		<div class="flex flex-col items-center gap-3 text-center">
 			<h2 class="text-title">Hay un problema para lo que estudias.</h2>
-			<p class="text-lg text-on-navy">Cuéntanos qué estudias y te sugerimos una ruta. Tú decides cuál seguir.</p>
+			<p class="text-lg text-muted">Cuéntanos qué estudias y te sugerimos una ruta. Tú decides cuál seguir.</p>
 		</div>
 		<div data-al-ver>
-			<div role="tablist" aria-label="Rutas" class="grid grid-cols-2 gap-1 max-sm:mb-2 sm:grid-cols-4">
+			<div role="tablist" aria-label="Rutas" class="mx-auto mb-7 grid max-w-160 grid-cols-2 gap-1 rounded-[28px] bg-line p-1 sm:grid-cols-4 sm:rounded-full">
 				{
 					rutas.map((r, i) => (
 						<button
@@ -45,7 +47,7 @@ const texto = "fill-ink text-[13px] font-semibold";
 							aria-controls={`panel-${r.id}`}
 							aria-selected={i === 0 ? "true" : "false"}
 							tabindex={i === 0 ? 0 : -1}
-							class="min-h-14 cursor-pointer rounded-lg bg-navy-soft px-3 py-2 font-semibold text-on-navy transition-colors hover:text-white aria-selected:bg-white aria-selected:text-ink sm:rounded-b-none"
+							class:list={["min-h-12 cursor-pointer rounded-full px-3 font-semibold text-muted transition-colors hover:text-ink aria-selected:text-white", activos[i]]}
 						>
 							{r.n}
 						</button>
@@ -54,7 +56,7 @@ const texto = "fill-ink text-[13px] font-semibold";
 			</div>
 			{
 				rutas.map((r, i) => (
-					<div role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`ruta-${r.id}`} tabindex="0" hidden={i > 0} class="overflow-hidden rounded-[14px] bg-white text-ink sm:rounded-t-none">
+					<div role="tabpanel" id={`panel-${r.id}`} aria-labelledby={`ruta-${r.id}`} tabindex="0" hidden={i > 0} class="overflow-hidden appear rounded-[28px] bg-white">
 						<div class="grid md:min-h-110 md:grid-cols-2">
 							<div class="p-[clamp(1.375rem,3.6vw,2.75rem)]">
 								<h3 class="font-serif text-[clamp(1.625rem,2.8vw,2.25rem)] leading-[1.14] font-semibold tracking-[-0.02em] text-balance">{r.q}</h3>
@@ -67,15 +69,15 @@ const texto = "fill-ink text-[13px] font-semibold";
 									))}
 								</dl>
 							</div>
-							<div class="flex flex-col gap-6 bg-mist p-[clamp(1.375rem,3.6vw,2.75rem)]">
-								<p class="text-lg font-semibold">{r.hallazgo}</p>
+							<div class:list={["flex flex-col gap-6 p-[clamp(1.375rem,3.6vw,2.75rem)] text-white max-md:order-first", fondos[i]]}>
+								<p class="font-serif text-[1.5rem] leading-tight font-semibold">{r.hallazgo}</p>
 								{r.barras ? (
 									<ul class="flex flex-col gap-3.5 text-[0.9375rem] font-semibold">
 										{r.barras.map((b, j) => (
 											<li>
 												<span>{b.n}</span>
 												<span class="mt-1 flex items-center gap-2.5">
-													<span class:list={["load-grow h-6", b.foco ? "bg-navy" : "bg-steel"]} style={`width:${(b.v / Math.max(...r.barras.map((x) => x.v))) * 80}%;animation-delay:${j * 120}ms`} />
+													<span class:list={["load-grow h-7 rounded-r-md", b.foco ? "bg-white" : "bg-white/40"]} style={`width:${(b.v / Math.max(...r.barras.map((x) => x.v))) * 80}%;animation-delay:${j * 120}ms`} />
 													{b.v}{r.unidad}
 												</span>
 											</li>
@@ -84,28 +86,28 @@ const texto = "fill-ink text-[13px] font-semibold";
 								) : r.proyectos ? (
 									<svg viewBox="0 0 360 244" aria-hidden="true" class="w-full">
 										{r.proyectos.map((v, j) => (
-											<rect class:list={["load-rise", v < 0 ? "origin-top fill-navy" : "origin-bottom fill-steel"]} style={`animation-delay:${j * 60}ms`} x={j * 36} y={v < 0 ? 142 : 138 - v * 6} width="26" height={Math.abs(v) * 6} />
+											<rect class:list={["load-rise", v < 0 ? "origin-top fill-white" : "origin-bottom fill-white/40"]} style={`animation-delay:${j * 60}ms`} x={j * 36} y={v < 0 ? 142 : 138 - v * 6} width="26" height={Math.abs(v) * 6} />
 										))}
-										<path d="M0 140H350" class="stroke-navy" stroke-width="2" />
+										<path d="M0 140H350" class="stroke-white" stroke-width="2" />
 										<text x="0" y="14" class={texto}>Ganan</text>
 										<text x="0" y="236" class={texto}>Pierden</text>
 									</svg>
 								) : (
 									<svg viewBox="0 0 360 244" aria-hidden="true" class="w-full" fill="none" stroke-width="5" stroke-linejoin="round">
-										<path pathLength="1" class="load-trace stroke-steel" d="M4 150 80 128 150 112 220 74 300 40" />
-										<path pathLength="1" class="load-trace stroke-navy" d="M4 130 80 138 150 160 220 178 300 212" />
+										<path pathLength="1" class="load-trace stroke-cielo-medio" d="M4 150 80 128 150 112 220 74 300 40" />
+										<path pathLength="1" class="load-trace stroke-white" d="M4 130 80 138 150 160 220 178 300 212" />
 										<text x="236" y="26" class={texto}>Ventas</text>
 										<text x="310" y="217" class={texto}>Caja</text>
 									</svg>
 								)}
-								<p class="mt-auto text-sm text-muted">Datos de ejemplo.</p>
+								<p class="mt-auto text-sm">Datos de ejemplo.</p>
 							</div>
 						</div>
 					</div>
 				))
 			}
 		</div>
-		<p class="font-medium">¿Estudias otra carrera? También puedes participar.</p>
+		<p class="text-center font-medium">¿Estudias otra carrera? También puedes participar.</p>
 	</div>
 </section>
 
