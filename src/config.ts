@@ -1,5 +1,8 @@
 export const correo = 'contacto@growthbro.pe';
 
+// Fecha de Privacidad y Condiciones. Al cambiarla, cambiar también CONDICIONES en `growthbro-app/src/config.ts`.
+export const vigente = '31 de diciembre de 2026';
+
 const whatsapp = (mensaje: string) => `https://wa.me/51944023774?text=${encodeURIComponent(mensaje)}`;
 
 // Mientras no exista la app nueva, los estudiantes también empiezan por WhatsApp.
